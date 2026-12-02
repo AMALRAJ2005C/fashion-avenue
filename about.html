@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Fashion Avenue</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#f3f4f5;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:red;
+}
+
+.logo{
+    width:200px;
+    height:200px;
+}
+
+nav{
+    background:rgb(100,1,1);
+    text-align:center;
+    padding:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#D4AF37;
+}
+
+h1{
+    color:#D4AF37;
+}
+
+#A{
+    color:#F5F2EB;
+}
+
+h2{
+    text-align:center;
+    color:darkred;
+    padding:20px;
+}
+
+.about{
+    background:white;
+    margin:20px;
+    padding:35px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.about h2{
+    color:darkred;
+    padding:10px;
+}
+
+.about p{
+    max-width:900px;
+    margin:15px auto;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.boxes{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:20px;
+    flex-wrap:wrap;
+}
+
+.box{
+    flex:1;
+    min-width:280px;
+    max-width:350px;
+    background:#8b0000;
+    color:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    transition:.3s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+.box h2{
+    color:#D4AF37;
+    padding:10px;
+}
+
+.box p{
+    line-height:1.7;
+    font-size:16px;
+}
+
+.highlights{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+    flex-wrap:wrap;
+}
+
+.highlight{
+    width:220px;
+    background:#c91c05;
+    color:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.highlight h2{
+    color:#D4AF37;
+    padding:5px;
+    font-size:28px;
+}
+
+.highlight p{
+    margin:5px;
+    font-size:16px;
+}
+
+.story{
+    background:white;
+    margin:20px;
+    padding:30px;
+    border-radius:10px;
+    text-align:left;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+.story h2{
+    text-align:left;
+    padding:5px 0 15px;
+}
+
+.story p{
+    font-size:17px;
+    line-height:1.8;
+}
+
+.info{
+    background:#c91c05;
+    color:white;
+    padding:30px;
+    margin:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.info h2{
+    color:#D4AF37;
+    padding:5px;
+}
+
+.info p{
+    font-size:17px;
+    line-height:1.7;
+}
+
+@media(max-width:600px){
+    .header{
+        flex-direction:column;
+    }
+
+    .logo{
+        width:130px;
+        height:130px;
+    }
+
+    nav{
+        padding:15px 5px;
+    }
+
+    nav a{
+        font-size:14px;
+    }
+
+    .about,.story,.info{
+        margin:15px;
+        padding:20px;
+    }
+
+    .box{
+        min-width:100%;
+    }
+
+    .highlight{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+<img src="./logo.png" alt="" class="logo">
+<div>
+<h1>Fashion<span id="A"> Avenue</span></h1>
+</div>
+</div>
+</header>
+
+<nav>
+<a href="./home.html">Home</a>
+&nbsp;&nbsp;
+<a href="./men.html">Men</a>
+&nbsp;&nbsp;
+<a href="./women.html">Women</a>
+&nbsp;&nbsp;
+<a href="./about.html">About Us</a>
+&nbsp;&nbsp;
+<a href="./offer.html">Offers</a>
+&nbsp;&nbsp;
+<a href="./contact.html">Contact</a>
+</nav>
+
+<h2>ABOUT FASHION AVENUE</h2>
+
+<div class="about">
+<h2>WELCOME TO FASHION AVENUE</h2>
+<p>
+Fashion Avenue is a modern fashion store created to bring stylish,
+comfortable and affordable clothing to everyone. Our collection includes
+the latest trends for both men and women, carefully selected to suit
+different personalities and occasions.
+</p>
+<p>
+From everyday essentials to fashionable outfits, we focus on combining
+quality, comfort and contemporary style. Our goal is to make fashion
+simple, accessible and enjoyable for every customer.
+</p>
+</div>
+
+<div class="boxes">
+
+<div class="box">
+<h2>OUR MISSION</h2>
+<p>
+To provide high-quality and stylish clothing at affordable prices while
+creating a convenient and enjoyable shopping experience for our customers.
+</p>
+</div>
+
+<div class="box">
+<h2>OUR VISION</h2>
+<p>
+To become a trusted and recognizable fashion destination known for
+quality products, modern collections and excellent customer service.
+</p>
+</div>
+
+<div class="box">
+<h2>OUR VALUES</h2>
+<p>
+Customer satisfaction, quality, creativity, affordability and honesty are
+the principles that guide everything we do at Fashion Avenue.
+</p>
+</div>
+
+</div>
+
+<h2>FASHION AVENUE AT A GLANCE</h2>
+
+<div class="highlights">
+
+<div class="highlight">
+<h2>100+</h2>
+<p>Fashion Styles</p>
+</div>
+
+<div class="highlight">
+<h2>50+</h2>
+<p>New Arrivals</p>
+</div>
+
+<div class="highlight">
+<h2>1000+</h2>
+<p>Happy Customers</p>
+</div>
+
+<div class="highlight">
+<h2>24/7</h2>
+<p>Customer Support</p>
+</div>
+
+</div>
+
+<div class="story">
+<h2>OUR STORY</h2>
+<p>
+Fashion Avenue started with a simple idea: everyone deserves access to
+good fashion without compromising on quality or comfort. What began as
+a passion for modern clothing has grown into a fashion destination for
+men and women.
+</p>
+
+<p>
+We continuously explore new trends, styles and designs to keep our
+collections fresh and exciting. Whether you are looking for casual wear,
+formal outfits or something special for an occasion, Fashion Avenue aims
+to help you find the right style.
+</p>
+</div>
+
+<div class="info">
+<h2>WHY CHOOSE FASHION AVENUE?</h2>
+<p>
+Quality Products &nbsp; | &nbsp; Latest Trends &nbsp; | &nbsp;
+Affordable Prices &nbsp; | &nbsp; Customer Satisfaction
+</p>
+<p>
+Wear your style. Express yourself. Be confident.
+</p>
+</div>
+
+<footer style="padding: 30px; background-color: black; color: #D4AF37; text-align: center;">
+
+        <p>&copy; 2026 FashionAvenue</p>
+
+    </footer>
+
+</body>
+</html>

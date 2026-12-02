@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+   <style>
+         .header{
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            justify-content: center;
+            display: flex;
+            background-color:red;
+        }
+
+        .logo{
+            width: 200px;
+            height: 200px;
+        }
+        nav{
+            background-color: rgb(100, 1, 1);
+            text-align: center;
+            padding: 20px;
+        }
+        a{
+            text-decoration: none;
+            color:#D4AF37 ;
+        }
+
+        h1{
+            color: goldenrod;
+        }
+
+        #A{
+            color:#F5F2EB ;
+        }
+        body{
+            background-color: #f3f4f5;
+            margin: 0%;
+        }
+
+
+         .gallery{
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px;
+        }
+
+        .gallery-box{
+            min-width: 350px;
+           background-color:#fc270b;
+            color: #FFFDF8;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+
+        /* MOUSE HOVER EFFECT */
+
+        .gallery-box:hover{
+            transform: translateY(-10px);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+
+        /* GALLERY IMAGE */
+
+        .gallery-box img{
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        main{
+            text-align: center;
+        }
+
+        .Z{
+            padding: 20px;
+            width: 500px;
+        }
+
+        h2{
+            text-align: center; color: darkred; padding: 20px;
+        }
+
+        h3{
+            text-align: center; color: #fbfdff;
+        }
+
+        footer{
+            padding: 30px;
+            background-color:black;
+            color: #D4AF37;
+            text-align: center;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header">
+            <img src="./logo.png" alt="" class="logo">
+            <div>
+                <h1 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Fashion<span id="A"> Avenue</span></h1>
+            </div>
+        </div>
+    </header>
+
+     <nav>
+
+        <a href="./home.html">Home</a>
+        &nbsp;&nbsp;
+
+        <a href="./men.html">Men</a>
+        &nbsp;&nbsp;
+
+        <a href="./women.html">Women</a>
+        &nbsp;&nbsp;
+
+        <a href="./about.html">About Us</a>
+        &nbsp;&nbsp;
+
+        <a href="./offer.html">Offers</a>
+        &nbsp;&nbsp;
+
+         <a href="./contact.html">Contact</a>
+
+    </nav>
+
+    <main id="Z">
+        <img width="100%" height="600px" src="./main.png" alt="">
+    </main>
+
+    <main>
+         <h2 style="text-align: center;">Collection</h2>
+       
+        <div class="gallery">
+         <div class="gallery-box">
+            <img src="./men1.png" alt="">
+            <br>
+            <h2 style="color: white">Mens Collection</h2>
+            <a href="./men.html" style="color:white">Click Here to See The Collections</a>
+        </div>
+
+        <div class="gallery-box">
+            <img src="./women.png" alt="">
+            <br>
+            <h2 style="color: white">Womens Collection</h2>
+             <a href="./women.html" style="color: white">Click Here to See The Collections</a> 
+        </div>
+       </div>
+    </main>
+
+    <main>
+        <h2 style="color: darkred">Trending Products</h2>
+
+        <div class="gallery">
+
+            <div class="gallery-box">
+                <img src="./tshirt.png" alt="">
+                <h2 style="color: white">Oversized T-Shirt</h2>
+            </div>
+
+            <div class="gallery-box">
+                <img src="./baggy jeans.png" alt="">
+                <h2 style="color: white">Baggy Jeans</h2>
+            </div>
+
+            <div class="gallery-box">
+                <img src="./denim jacket.png" alt="">
+                <h2 style="color: white">Denim Jacket</h2>
+            </div>
+        
+        </div>
+
+
+    </main>
+
+    <footer>
+
+        <p>&copy; 2026 FashionAvenue</p>
+
+    </footer>
+</body>
+</html>

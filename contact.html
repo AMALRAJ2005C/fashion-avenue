@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Fashion Avenue</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background-color:#f3f4f5;
+}
+
+.header{
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    justify-content:center;
+    display:flex;
+    background-color:red;
+}
+
+.logo{
+    width:200px;
+    height:200px;
+}
+
+nav{
+    background-color:rgb(100,1,1);
+    text-align:center;
+    padding:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#D4AF37;
+}
+
+h1{
+    color:#D4AF37;
+}
+
+#A{
+    color:#F5F2EB;
+}
+
+h2{
+    text-align:center;
+    color:darkred;
+    padding:20px;
+}
+
+.contact{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:20px;
+    flex-wrap:wrap;
+}
+
+.contact-box{
+    width:350px;
+    background-color:#c91c05;
+    color:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    transition:.3s;
+}
+
+.contact-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.contact-box h2{
+    color:#D4AF37;
+    padding:10px;
+}
+
+.contact-box p{
+    font-size:17px;
+    line-height:1.7;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,textarea{
+    padding:12px;
+    border:0;
+    border-radius:5px;
+    font-size:16px;
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+button{
+    padding:12px;
+    background-color:#D4AF37;
+    color:darkred;
+    border:0;
+    border-radius:5px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#fff;
+}
+
+.info{
+    background-color:#8b0000;
+    color:white;
+    padding:25px;
+    margin:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.info h2{
+    color:#D4AF37;
+    padding:5px;
+}
+
+.info p{
+    font-size:17px;
+}
+
+@media(max-width:600px){
+    .header{
+        flex-direction:column;
+    }
+
+    .logo{
+        width:130px;
+        height:130px;
+    }
+
+    nav{
+        padding:15px 5px;
+    }
+
+    nav a{
+        font-size:14px;
+    }
+
+    .contact{
+        padding:15px;
+    }
+
+    .contact-box{
+        width:100%;
+    }
+
+    .info{
+        margin:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+<img src="./logo.png" alt="" class="logo">
+<div>
+<h1 style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">
+Fashion<span id="A"> Avenue</span>
+</h1>
+</div>
+</div>
+</header>
+
+<nav>
+<a href="./home.html">Home</a>
+&nbsp;&nbsp;
+<a href="./men.html">Men</a>
+&nbsp;&nbsp;
+<a href="./women.html">Women</a>
+&nbsp;&nbsp;
+<a href="./about.html">About Us</a>
+&nbsp;&nbsp;
+<a href="./offer.html">Offers</a>
+&nbsp;&nbsp;
+<a href="./contact.html">Contact</a>
+</nav>
+
+<h2>CONTACT US</h2>
+
+<div class="contact">
+
+<div class="contact-box">
+<h2>GET IN TOUCH</h2>
+<p>Have questions about our products or offers? We'd love to hear from you.</p>
+<p><b>Phone:</b><br>+91 98765 43210</p>
+<p><b>Email:</b><br>fashionavenue@gmail.com</p>
+<p><b>Address:</b><br>Kochi, Kerala, India</p>
+</div>
+
+<div class="contact-box">
+<h2>SEND MESSAGE</h2>
+
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<input type="text" placeholder="Subject" required>
+<textarea placeholder="Your Message" required></textarea>
+<button type="submit">SEND MESSAGE</button>
+</form>
+
+</div>
+
+</div>
+
+<div class="info">
+<h2>VISIT FASHION AVENUE</h2>
+<p>Monday - Saturday: 10:00 AM - 8:00 PM</p>
+<p>Sunday: 11:00 AM - 6:00 PM</p>
+<p>We are always happy to help you find your perfect style.</p>
+</div>
+
+
+<footer style="padding: 30px; background-color: black; color: #D4AF37; text-align: center;">
+
+        <p>&copy; 2026 FashionAvenue</p>
+
+    </footer>
+
+</body>
+</html>
