@@ -24,3 +24,6 @@ Amal Raj C
 
 ## Purpose
 This project was developed to practice front-end web development, webpage structuring, styling, and navigation.
+
+
+https://amalraj2005c.github.io/fashion-avenue/
