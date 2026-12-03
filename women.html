@@ -8,446 +8,593 @@
 <title>Women's Collection | Fashion Avenue</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --forest: #1F3D2B;
-    --deep: #14291E;
-    --sand: #E8DCC4;
-    --cream: #F8F5EE;
-    --purple: #8B5CF6;
-    --purple-light: #A78BFA;
-    --text: #26382D;
-    --white: #FFFFFF;
+    --forest:#1F3D2B;
+    --deep:#14291E;
+    --sand:#E8DCC4;
+    --cream:#F8F5EE;
+    --purple:#8B5CF6;
+    --purple-light:#BBA1F9;
+    --text:#26382D;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior:smooth;
 }
 
 body {
-    background: var(--cream);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
+    background:var(--cream);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+}
+
+a {
+    text-decoration:none;
 }
 
 /* HEADER */
 
 .header {
-    min-height: 145px;
+    min-height:135px;
     background:
-        radial-gradient(circle at 80% 10%, rgba(139,92,246,.2), transparent 35%),
-        var(--forest);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px;
+    radial-gradient(circle at 85% 10%,#8B5CF633,transparent 35%),
+    linear-gradient(120deg,var(--deep),var(--forest));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    padding:20px;
 }
 
 .logo {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    filter:drop-shadow(0 8px 12px #0004);
 }
 
-.header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5vw, 48px);
-    color: var(--sand);
-    letter-spacing: 1px;
+.brand h1 {
+    color:var(--sand);
+    font:800 clamp(30px,5vw,48px) 'Playfair Display',serif;
 }
 
-#A {
-    color: var(--purple-light);
+.brand h1 span {
+    color:var(--purple-light);
+}
+
+.brand p {
+    color:#ddd2bf;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-top:6px;
 }
 
 /* NAVIGATION */
 
 nav {
-    background: var(--deep);
-    padding: 19px 12px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(15px, 3vw, 35px);
-    flex-wrap: wrap;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    padding:18px;
+    background:var(--deep);
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 5px 20px #0002;
 }
 
 nav a {
-    color: var(--sand);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: .3s ease;
+    color:var(--sand);
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:.3s;
 }
 
-nav a:hover {
-    color: var(--purple-light);
-    transform: translateY(-2px);
+nav a:hover,
+nav a.active {
+    color:var(--purple-light);
 }
 
-/* PAGE HERO */
+/* HERO */
+
+.hero {
+    min-height:360px;
+    background:
+    linear-gradient(90deg,#14291edc,#14291e55),
+    url("https://loremflickr.com/1600/700/womens,fashion,editorial") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    padding:65px 8%;
+}
+
+.hero-content {
+    max-width:600px;
+    color:white;
+    animation:slideUp .9s ease;
+}
+
+.hero small {
+    color:var(--purple-light);
+    letter-spacing:4px;
+    font-weight:800;
+    font-size:11px;
+}
+
+.hero h2 {
+    font:800 clamp(40px,6vw,65px) 'Playfair Display',serif;
+    line-height:1.15;
+    margin:15px 0;
+}
+
+.hero h2 span {
+    color:var(--sand);
+}
+
+.hero p {
+    color:#eee;
+    font-size:14px;
+    line-height:1.8;
+    max-width:460px;
+}
+
+.hero-btn {
+    display:inline-block;
+    background:var(--sand);
+    color:var(--deep);
+    padding:14px 27px;
+    border-radius:30px;
+    margin-top:23px;
+    font-size:12px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.hero-btn:hover {
+    background:var(--purple-light);
+    transform:translateY(-4px);
+}
+
+/* INTRO */
 
 .page-title {
-    text-align: center;
-    padding: 55px 15px 30px;
+    text-align:center;
+    padding:65px 18px 35px;
 }
 
-.page-title .eyebrow {
-    color: var(--purple);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
+.page-title small {
+    color:var(--purple);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:4px;
 }
 
 .page-title h2 {
-    color: var(--forest);
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5vw, 45px);
+    font:700 clamp(30px,4vw,45px) 'Playfair Display',serif;
+    color:var(--forest);
+    margin-top:12px;
 }
 
 .page-title p {
-    margin-top: 12px;
-    color: #77766D;
-    font-size: 15px;
-    line-height: 1.7;
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+    margin-top:12px;
 }
 
-/* COLLECTION SECTIONS */
+.line {
+    width:65px;
+    height:3px;
+    background:var(--purple);
+    margin:17px auto;
+    border-radius:5px;
+}
 
-main {
-    padding: 25px 0 35px;
+/* CATEGORY COLLECTION */
+
+.collection-section {
+    padding:35px 0 20px;
 }
 
 .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 0 5%;
-    margin-bottom: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:0 6%;
+    margin-bottom:10px;
 }
 
 .section-heading h2 {
-    color: var(--forest);
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(25px, 3vw, 32px);
+    color:var(--forest);
+    font:700 clamp(24px,3vw,32px) 'Playfair Display',serif;
 }
 
 .section-heading span {
-    color: var(--purple);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    color:var(--purple);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
 }
 
 /* PRODUCT GALLERY */
 
 .gallery {
-    display: flex;
-    gap: 25px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding: 20px 5% 30px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--purple) transparent;
+    display:flex;
+    gap:22px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding:20px 6% 35px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--purple) transparent;
 }
 
 .gallery-box {
-    flex: 0 0 250px;
-    background: var(--sand);
-    padding: 10px;
-    border-radius: 19px;
-    text-align: center;
-    scroll-snap-align: start;
-
-    border: 1px solid rgba(31,61,43,.08);
-
-    box-shadow: 0 8px 20px rgba(31,61,43,.08);
-
-    transition:
-        transform .4s ease,
-        box-shadow .4s ease;
+    flex:0 0 245px;
+    background:white;
+    padding:10px;
+    border-radius:17px;
+    scroll-snap-align:start;
+    border:1px solid #1F3D2B12;
+    box-shadow:0 8px 22px #1F3D2B10;
+    transition:.4s;
 }
 
 .gallery-box:hover {
-    transform: translateY(-9px) scale(1.02);
+    transform:translateY(-8px);
+    box-shadow:0 18px 30px #1F3D2B20;
+}
 
-    box-shadow:
-        0 15px 30px rgba(31,61,43,.13),
-        0 5px 20px rgba(139,92,246,.17);
+.image-wrap {
+    position:relative;
+    height:265px;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--sand);
 }
 
 .gallery-box img {
-    display: block;
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 13px;
-    transition: transform .4s ease;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.6s;
 }
 
 .gallery-box:hover img {
-    transform: scale(.98);
+    transform:scale(1.08);
+}
+
+.product-tag {
+    position:absolute;
+    top:11px;
+    left:11px;
+    background:var(--forest);
+    color:white;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+    z-index:2;
 }
 
 .gallery-box h3 {
-    color: var(--forest);
-    padding: 15px 5px 5px;
-    font-size: 17px;
-    font-weight: 700;
+    color:var(--forest);
+    padding:14px 5px 3px;
+    font-size:16px;
+    font-weight:700;
+}
+
+.gallery-box p {
+    color:#888;
+    font-size:11px;
+    padding:0 5px;
 }
 
 .price {
-    color: var(--purple);
-    font-size: 19px;
-    font-weight: 800;
-    margin: 8px 0 12px;
+    color:var(--purple);
+    font-size:19px;
+    font-weight:800;
+    margin:10px 5px;
 }
 
-/* COLLECTION DESCRIPTION */
+.explore-link {
+    display:block;
+    background:var(--forest);
+    color:white;
+    padding:10px;
+    text-align:center;
+    border-radius:25px;
+    font-size:11px;
+    font-weight:700;
+    margin:8px 3px 3px;
+    transition:.3s;
+}
 
-section {
-    padding: 45px 8%;
-    margin: 25px auto;
-    max-width: 1150px;
+.explore-link:hover {
+    background:var(--purple);
+}
+
+/* PROMO BANNER */
+
+.promo {
+    margin:55px 6%;
+    padding:55px 25px;
+    border-radius:22px;
+    text-align:center;
+    color:white;
+    background:
+    radial-gradient(circle at 90% 10%,#8B5CF644,transparent 35%),
+    linear-gradient(120deg,var(--deep),var(--forest));
+}
+
+.promo small {
+    color:var(--purple-light);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:4px;
+}
+
+.promo h2 {
+    font:700 clamp(28px,4vw,43px) 'Playfair Display',serif;
+    margin:15px 0;
+}
+
+.promo p {
+    color:#ddd;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* DESCRIPTION */
+
+.description {
+    max-width:1150px;
+    margin:45px auto 65px;
+    padding:0 20px;
 }
 
 .description-box {
     background:
-        radial-gradient(circle at 90% 10%, rgba(139,92,246,.17), transparent 35%),
-        var(--forest);
-
-    padding: clamp(28px, 5vw, 50px);
-    border-radius: 22px;
-    box-shadow: 0 15px 35px rgba(31,61,43,.12);
+    radial-gradient(circle at 90% 10%,#8B5CF633,transparent 35%),
+    var(--forest);
+    padding:clamp(28px,5vw,50px);
+    border-radius:22px;
+    box-shadow:0 15px 35px #14291e20;
 }
 
-section h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--sand);
-    margin-bottom: 18px;
-    font-size: 29px;
+.description-box h2 {
+    color:var(--sand);
+    font:700 30px 'Playfair Display',serif;
+    margin-bottom:18px;
 }
 
-section p {
-    font-size: 15px;
-    line-height: 1.9;
-    color: #E8E4DB;
+.description-box p {
+    color:#e8e4db;
+    font-size:14px;
+    line-height:1.9;
 }
 
 /* FOOTER */
 
 footer {
-    background: var(--deep);
-    color: var(--sand);
-    text-align: center;
-    padding: 30px 15px;
-    line-height: 1.8;
-    font-size: 13px;
+    background:var(--deep);
+    color:var(--sand);
+    padding:45px 7% 20px;
 }
 
-footer span {
-    color: var(--purple-light);
+.footer-content {
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:30px;
+}
+
+footer h2 {
+    font:700 25px 'Playfair Display',serif;
+    margin-bottom:12px;
+}
+
+footer h2 span {
+    color:var(--purple-light);
+}
+
+footer h3 {
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+footer p,
+footer a {
+    color:#c9c1b4;
+    font-size:12px;
+    line-height:2;
+}
+
+footer a:hover {
+    color:var(--purple-light);
+}
+
+.footer-bottom {
+    border-top:1px solid #ffffff20;
+    margin-top:30px;
+    padding-top:18px;
+    text-align:center;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from {opacity:0;transform:translateY(25px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:.7s ease;
+}
+
+.reveal.show {
+    opacity:1;
+    transform:translateY(0);
 }
 
 /* TABLET */
 
-@media(max-width: 900px) {
-
-    .gallery {
-        padding-left: 25px;
-        padding-right: 25px;
-    }
-
+@media(max-width:950px) {
     .gallery-box {
-        flex: 0 0 230px;
+        flex-basis:225px;
     }
 
-    section {
-        padding: 35px 5%;
+    .image-wrap {
+        height:245px;
     }
 }
 
 /* MOBILE */
 
-@media(max-width: 600px) {
-
-    body {
-        font-size: 14px;
-    }
+@media(max-width:600px) {
 
     .header {
-        min-height: 100px;
-        padding: 15px 10px;
-        gap: 12px;
+        min-height:100px;
+        gap:12px;
+        padding:14px;
     }
 
     .logo {
-        width: 65px;
-        height: 65px;
+        width:65px;
+        height:65px;
     }
 
-    .header h1 {
-        font-size: 29px;
+    .brand h1 {
+        font-size:29px;
     }
 
-    /* Swipe navigation */
+    .brand p {
+        font-size:8px;
+        letter-spacing:2px;
+    }
 
     nav {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
-        white-space: nowrap;
-        gap: 22px;
-        padding: 16px 18px;
-        scrollbar-width: none;
+        justify-content:flex-start;
+        gap:23px;
+        overflow-x:auto;
+        white-space:nowrap;
+        scrollbar-width:none;
+        padding:15px 18px;
     }
 
     nav::-webkit-scrollbar {
-        display: none;
+        display:none;
     }
 
     nav a {
-        font-size: 13px;
-        flex-shrink: 0;
+        flex-shrink:0;
+        font-size:12px;
     }
 
-    /* Page heading */
+    .hero {
+        min-height:390px;
+        padding:40px 22px;
+    }
+
+    .hero h2 {
+        font-size:43px;
+    }
 
     .page-title {
-        padding: 38px 15px 20px;
-    }
-
-    .page-title h2 {
-        font-size: 30px;
-    }
-
-    .page-title p {
-        font-size: 13px;
-    }
-
-    /* Collection sections */
-
-    main {
-        padding: 20px 0;
+        padding:45px 15px 25px;
     }
 
     .section-heading {
-        padding: 0 18px;
-        margin-bottom: 5px;
+        padding:0 18px;
     }
 
     .section-heading h2 {
-        font-size: 25px;
+        font-size:24px;
     }
 
     .section-heading span {
-        font-size: 9px;
-        letter-spacing: 1px;
+        font-size:8px;
+        letter-spacing:1px;
     }
 
-    /* Swipeable products */
-
     .gallery {
-        gap: 15px;
-        padding: 15px 18px 25px;
-        scroll-snap-type: x mandatory;
+        gap:15px;
+        padding:16px 18px 27px;
     }
 
     .gallery-box {
-        flex: 0 0 78%;
-        max-width: 260px;
-        padding: 9px;
-        border-radius: 16px;
+        flex:0 0 76%;
+        max-width:260px;
     }
 
-    .gallery-box img {
-        height: 220px;
-        border-radius: 12px;
+    .image-wrap {
+        height:230px;
     }
 
-    .gallery-box h3 {
-        font-size: 16px;
-        padding-top: 12px;
+    .promo {
+        margin:35px 15px;
+        padding:42px 18px;
     }
 
-    .price {
-        font-size: 18px;
+    .footer-content {
+        grid-template-columns:1fr;
+        gap:22px;
     }
 
-    /* Description */
-
-    section {
-        padding: 25px 16px;
-        margin: 10px auto 25px;
+    .description {
+        margin:30px auto 45px;
+        padding:0 15px;
     }
 
     .description-box {
-        padding: 27px 21px;
-        border-radius: 18px;
-    }
-
-    section h2 {
-        font-size: 25px;
-    }
-
-    section p {
-        font-size: 13px;
-        line-height: 1.85;
-    }
-
-    footer {
-        padding: 25px 15px;
+        padding:27px 20px;
     }
 }
 
-/* SMALL PHONES */
-
-@media(max-width: 360px) {
-
-    .header h1 {
-        font-size: 25px;
-    }
-
-    .logo {
-        width: 55px;
-        height: 55px;
+@media(max-width:360px) {
+    .brand h1 {
+        font-size:25px;
     }
 
     .gallery-box {
-        flex: 0 0 85%;
+        flex-basis:84%;
     }
 
-    .gallery-box img {
-        height: 195px;
+    .image-wrap {
+        height:205px;
     }
 }
 
-/* REDUCED MOTION */
-
-@media(prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+
+    .reveal {
+        opacity:1;
+        transform:none;
     }
 }
 </style>
@@ -455,188 +602,772 @@ footer span {
 
 <body>
 
-<header>
-    <div class="header">
+<!-- HEADER -->
 
-        <img src="./logo.png"
-             alt="Fashion Avenue Logo"
-             class="logo">
+<header class="header">
 
-        <div>
-            <h1>Fashion<span id="A"> Avenue</span></h1>
-        </div>
+    <img src="./logo.png" alt="Fashion Avenue Logo" class="logo">
 
+    <div class="brand">
+        <h1>Fashion<span> Avenue</span></h1>
+        <p>STYLE • ELEGANCE • CONFIDENCE</p>
     </div>
+
 </header>
+
+<!-- NAVIGATION -->
 
 <nav>
     <a href="./home.html">Home</a>
     <a href="./men.html">Men</a>
-    <a href="./women.html">Women</a>
+    <a href="./women.html" class="active">Women</a>
     <a href="./about.html">About Us</a>
     <a href="./offer.html">Offers</a>
     <a href="./contact.html">Contact</a>
 </nav>
 
-<div class="page-title">
-    <div class="eyebrow">FASHION AVENUE / 2026</div>
-    <h2>Women's Collection</h2>
-    <p>Discover your style. Express your individuality.</p>
+<!-- HERO -->
+
+<div class="hero">
+    <div class="hero-content">
+        <small>THE WOMEN'S EDITION</small>
+
+        <h2>Elegance in<br><span>Every Detail.</span></h2>
+
+        <p>
+            Discover beautiful outfits, modern silhouettes and
+            timeless fashion for every mood and occasion.
+        </p>
+
+        <a href="#collections" class="hero-btn">
+            EXPLORE COLLECTIONS →
+        </a>
+    </div>
 </div>
 
-<!-- T-SHIRTS -->
+<!-- INTRO -->
 
-<main>
+<div class="page-title">
+    <small>FASHION AVENUE / WOMEN</small>
+    <h2>Women's Collection</h2>
+    <div class="line"></div>
+    <p>
+        Find your perfect look. Discover new trends.
+        Express your individuality.
+    </p>
+</div>
+
+<main id="collections">
+
+<!-- 01 TOPS -->
+
+<div class="collection-section reveal">
 
     <div class="section-heading">
-        <h2>T-Shirts</h2>
+        <h2>Tops & T-Shirts</h2>
         <span>01 / COLLECTION</span>
     </div>
 
     <div class="gallery">
 
         <div class="gallery-box">
-            <img src="./w1.png" alt="Oversized T-Shirt" loading="lazy">
-            <h3>Oversized T-Shirt</h3>
-            <div class="price">&#8377;699</div>
+            <div class="image-wrap">
+                <span class="product-tag">POPULAR</span>
+                <img data-tags="women,fashion,top" alt="Women's Tops" loading="lazy">
+            </div>
+            <h3>Oversized Top</h3>
+            <p>Relaxed Everyday Style</p>
+            <div class="price">₹699</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./w2.png" alt="Printed T-Shirt" loading="lazy">
-            <h3>Printed T-Shirt</h3>
-            <div class="price">&#8377;599</div>
+            <div class="image-wrap">
+                <span class="product-tag">NEW</span>
+                <img data-tags="women,crop,top,fashion" alt="Crop Top" loading="lazy">
+            </div>
+            <h3>Crop Top</h3>
+            <p>Modern Casual Wear</p>
+            <div class="price">₹799</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./w3.png" alt="Crop T-Shirt" loading="lazy">
-            <h3>Crop T-Shirt</h3>
-            <div class="price">&#8377;799</div>
+            <div class="image-wrap">
+                <img data-tags="women,graphic,tshirt" alt="Graphic T-Shirt" loading="lazy">
+            </div>
+            <h3>Graphic T-Shirt</h3>
+            <p>Contemporary Streetwear</p>
+            <div class="price">₹599</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,blouse,fashion" alt="Stylish Blouse" loading="lazy">
+            </div>
+            <h3>Stylish Blouse</h3>
+            <p>Elegant Daily Fashion</p>
+            <div class="price">₹899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
     </div>
-</main>
+</div>
 
-<!-- SHIRTS -->
+<!-- 02 SHIRTS -->
 
-<main>
+<div class="collection-section reveal">
 
     <div class="section-heading">
-        <h2>Shirts</h2>
+        <h2>Women's Shirts</h2>
         <span>02 / COLLECTION</span>
     </div>
 
     <div class="gallery">
 
         <div class="gallery-box">
-            <img src="./w4.png" alt="Relaxed Fit Shirt" loading="lazy">
-            <h3>Relaxed Fit Shirt</h3>
-            <div class="price">&#8377;1499</div>
+            <div class="image-wrap">
+                <img data-tags="women,white,shirt,fashion" alt="White Shirt" loading="lazy">
+            </div>
+            <h3>Classic White Shirt</h3>
+            <p>Minimal Fashion</p>
+            <div class="price">₹1,199</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./w5.png" alt="Oversized Casual Shirt" loading="lazy">
-            <h3>Oversized Casual Shirt</h3>
-            <div class="price">&#8377;1299</div>
+            <div class="image-wrap">
+                <img data-tags="women,oversized,shirt" alt="Oversized Shirt" loading="lazy">
+            </div>
+            <h3>Oversized Shirt</h3>
+            <p>Relaxed Fit</p>
+            <div class="price">₹1,299</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./w6.png" alt="Regular Fit Shirt" loading="lazy">
-            <h3>Regular Fit Shirt</h3>
-            <div class="price">&#8377;1399</div>
+            <div class="image-wrap">
+                <img data-tags="women,linen,shirt,fashion" alt="Linen Shirt" loading="lazy">
+            </div>
+            <h3>Linen Shirt</h3>
+            <p>Summer Collection</p>
+            <div class="price">₹1,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./w7.png" alt="Denim Shirt" loading="lazy">
-            <h3>Denim Shirt</h3>
-            <div class="price">&#8377;1599</div>
-        </div>
-
-        <div class="gallery-box">
-            <img src="./w8.png" alt="Relaxed Fit Shirt" loading="lazy">
-            <h3>Relaxed Fit Shirt</h3>
-            <div class="price">&#8377;1699</div>
-        </div>
-
-        <div class="gallery-box">
-            <img src="./w9.png" alt="Formal Shirt" loading="lazy">
+            <div class="image-wrap">
+                <img data-tags="women,formal,shirt" alt="Formal Shirt" loading="lazy">
+            </div>
             <h3>Formal Shirt</h3>
-            <div class="price">&#8377;1499</div>
+            <p>Office Collection</p>
+            <div class="price">₹1,399</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
     </div>
-</main>
+</div>
 
-<!-- JEANS -->
+<!-- 03 JEANS -->
 
-<main>
+<div class="collection-section reveal">
 
     <div class="section-heading">
-        <h2>Jeans</h2>
+        <h2>Jeans & Denim</h2>
         <span>03 / COLLECTION</span>
     </div>
 
     <div class="gallery">
 
         <div class="gallery-box">
-            <img src="./11.png" alt="Regular Jeans" loading="lazy">
-            <h3>Regular Jeans</h3>
-            <div class="price">&#8377;1499</div>
-        </div>
-
-        <div class="gallery-box">
-            <img src="./22.png" alt="Wide Leg Jeans" loading="lazy">
+            <div class="image-wrap">
+                <img data-tags="women,wide,leg,jeans" alt="Wide Leg Jeans" loading="lazy">
+            </div>
             <h3>Wide Leg Jeans</h3>
-            <div class="price">&#8377;1599</div>
+            <p>Modern Denim</p>
+            <div class="price">₹1,599</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./33.png" alt="Mom Fit Jeans" loading="lazy">
-            <h3>Mom Fit Jeans</h3>
-            <div class="price">&#8377;1799</div>
-        </div>
-
-        <div class="gallery-box">
-            <img src="./44.png" alt="Baggy Jeans" loading="lazy">
+            <div class="image-wrap">
+                <img data-tags="women,baggy,jeans" alt="Baggy Jeans" loading="lazy">
+            </div>
             <h3>Baggy Jeans</h3>
-            <div class="price">&#8377;2599</div>
+            <p>Streetwear Essential</p>
+            <div class="price">₹1,799</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./55.png" alt="Ultra Wide Jeans" loading="lazy">
-            <h3>Ultra Wide Jeans</h3>
-            <div class="price">&#8377;2599</div>
+            <div class="image-wrap">
+                <img data-tags="women,denim,mom,jeans" alt="Mom Fit Jeans" loading="lazy">
+            </div>
+            <h3>Mom Fit Jeans</h3>
+            <p>Everyday Denim</p>
+            <div class="price">₹1,699</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
         <div class="gallery-box">
-            <img src="./66.png" alt="Relaxed Jeans" loading="lazy">
-            <h3>Relaxed Jeans</h3>
-            <div class="price">&#8377;2199</div>
+            <div class="image-wrap">
+                <img data-tags="women,blue,denim,jeans" alt="Classic Denim" loading="lazy">
+            </div>
+            <h3>Classic Denim</h3>
+            <p>Timeless Style</p>
+            <div class="price">₹1,899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
         </div>
 
     </div>
+</div>
+
+<!-- 04 DRESSES -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Dresses</h2>
+        <span>04 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <span class="product-tag">TRENDING</span>
+                <img data-tags="women,summer,dress" alt="Summer Dress" loading="lazy">
+            </div>
+            <h3>Summer Dress</h3>
+            <p>Fresh Seasonal Style</p>
+            <div class="price">₹1,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,elegant,maxi,dress" alt="Maxi Dress" loading="lazy">
+            </div>
+            <h3>Maxi Dress</h3>
+            <p>Elegant Occasion Wear</p>
+            <div class="price">₹2,199</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,black,party,dress" alt="Party Dress" loading="lazy">
+            </div>
+            <h3>Party Dress</h3>
+            <p>Evening Collection</p>
+            <div class="price">₹2,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,floral,dress" alt="Floral Dress" loading="lazy">
+            </div>
+            <h3>Floral Dress</h3>
+            <p>Soft Feminine Style</p>
+            <div class="price">₹1,799</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 05 CO-ORD SETS -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Co-ord Sets</h2>
+        <span>05 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,co-ord,set,fashion" alt="Casual Co-ord Set" loading="lazy">
+            </div>
+            <h3>Casual Co-ord Set</h3>
+            <p>Matching Everyday Wear</p>
+            <div class="price">₹1,899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,linen,matching,set" alt="Linen Co-ord" loading="lazy">
+            </div>
+            <h3>Linen Co-ord</h3>
+            <p>Relaxed Summer Fit</p>
+            <div class="price">₹2,199</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,formal,matching,outfit" alt="Formal Co-ord" loading="lazy">
+            </div>
+            <h3>Formal Co-ord</h3>
+            <p>Smart Contemporary Look</p>
+            <div class="price">₹2,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 06 SKIRTS -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Skirts</h2>
+        <span>06 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,pleated,skirt,fashion" alt="Pleated Skirt" loading="lazy">
+            </div>
+            <h3>Pleated Skirt</h3>
+            <p>Classic Style</p>
+            <div class="price">₹1,199</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,denim,skirt" alt="Denim Skirt" loading="lazy">
+            </div>
+            <h3>Denim Skirt</h3>
+            <p>Casual Fashion</p>
+            <div class="price">₹1,399</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,long,skirt,style" alt="Long Skirt" loading="lazy">
+            </div>
+            <h3>Long Skirt</h3>
+            <p>Elegant Everyday Wear</p>
+            <div class="price">₹1,599</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 07 ETHNIC -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Kurtis & Ethnic Wear</h2>
+        <span>07 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <span class="product-tag">POPULAR</span>
+                <img data-tags="indian,women,kurti,fashion" alt="Printed Kurti" loading="lazy">
+            </div>
+            <h3>Printed Kurti</h3>
+            <p>Everyday Ethnic Wear</p>
+            <div class="price">₹899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="indian,women,anarkali,suit" alt="Anarkali Suit" loading="lazy">
+            </div>
+            <h3>Anarkali Suit</h3>
+            <p>Traditional Elegance</p>
+            <div class="price">₹2,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="indian,women,salwar,suit" alt="Salwar Suit" loading="lazy">
+            </div>
+            <h3>Salwar Suit</h3>
+            <p>Classic Ethnic Fashion</p>
+            <div class="price">₹1,999</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="indian,women,ethnic,wear" alt="Ethnic Wear" loading="lazy">
+            </div>
+            <h3>Ethnic Collection</h3>
+            <p>Special Occasion Wear</p>
+            <div class="price">₹2,299</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 08 SAREES -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Sarees</h2>
+        <span>08 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="indian,women,saree,silk" alt="Silk Saree" loading="lazy">
+            </div>
+            <h3>Silk Saree</h3>
+            <p>Traditional Luxury</p>
+            <div class="price">₹3,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="indian,women,cotton,saree" alt="Cotton Saree" loading="lazy">
+            </div>
+            <h3>Cotton Saree</h3>
+            <p>Graceful Everyday Wear</p>
+            <div class="price">₹1,899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="indian,women,designer,saree" alt="Designer Saree" loading="lazy">
+            </div>
+            <h3>Designer Saree</h3>
+            <p>Celebration Collection</p>
+            <div class="price">₹4,299</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 09 JACKETS -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Jackets & Blazers</h2>
+        <span>09 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,denim,jacket" alt="Denim Jacket" loading="lazy">
+            </div>
+            <h3>Denim Jacket</h3>
+            <p>Urban Street Fashion</p>
+            <div class="price">₹2,199</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,blazer,formal,fashion" alt="Classic Blazer" loading="lazy">
+            </div>
+            <h3>Classic Blazer</h3>
+            <p>Professional Style</p>
+            <div class="price">₹2,799</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,leather,jacket,fashion" alt="Leather Jacket" loading="lazy">
+            </div>
+            <h3>Leather Jacket</h3>
+            <p>Bold Contemporary Look</p>
+            <div class="price">₹2,999</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 10 ACTIVEWEAR -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Activewear</h2>
+        <span>10 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,gym,activewear" alt="Gym Wear" loading="lazy">
+            </div>
+            <h3>Gym Wear</h3>
+            <p>Everyday Active Style</p>
+            <div class="price">₹1,299</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,yoga,activewear" alt="Yoga Wear" loading="lazy">
+            </div>
+            <h3>Yoga Wear</h3>
+            <p>Comfortable Fit</p>
+            <div class="price">₹1,499</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,sportswear,fashion" alt="Sportswear" loading="lazy">
+            </div>
+            <h3>Sportswear</h3>
+            <p>Active Lifestyle</p>
+            <div class="price">₹1,599</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 11 FOOTWEAR -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Footwear</h2>
+        <span>11 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,sneakers,shoes,fashion" alt="Sneakers" loading="lazy">
+            </div>
+            <h3>Fashion Sneakers</h3>
+            <p>Everyday Comfort</p>
+            <div class="price">₹1,899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,heels,shoes" alt="High Heels" loading="lazy">
+            </div>
+            <h3>High Heels</h3>
+            <p>Elegant Footwear</p>
+            <div class="price">₹1,699</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,sandals,footwear" alt="Sandals" loading="lazy">
+            </div>
+            <h3>Stylish Sandals</h3>
+            <p>Casual Collection</p>
+            <div class="price">₹999</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- 12 ACCESSORIES -->
+
+<div class="collection-section reveal">
+
+    <div class="section-heading">
+        <h2>Accessories</h2>
+        <span>12 / COLLECTION</span>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,handbag,fashion" alt="Handbag" loading="lazy">
+            </div>
+            <h3>Designer Handbag</h3>
+            <p>Everyday Essential</p>
+            <div class="price">₹1,999</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,sunglasses,fashion" alt="Sunglasses" loading="lazy">
+            </div>
+            <h3>Fashion Sunglasses</h3>
+            <p>Modern Accessories</p>
+            <div class="price">₹899</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+        <div class="gallery-box">
+            <div class="image-wrap">
+                <img data-tags="women,jewellery,fashion" alt="Jewellery" loading="lazy">
+            </div>
+            <h3>Fashion Jewellery</h3>
+            <p>Finishing Touch</p>
+            <div class="price">₹799</div>
+            <a href="./contact.html" class="explore-link">Explore Product →</a>
+        </div>
+
+    </div>
+</div>
+
 </main>
+
+<!-- PROMOTION -->
+
+<div class="promo reveal">
+    <small>YOUR STYLE. YOUR IDENTITY.</small>
+    <h2>Fashion Has No Limits.</h2>
+    <p>
+        Explore new styles, experiment with your look
+        and express your personality with confidence.
+    </p>
+</div>
 
 <!-- DESCRIPTION -->
 
-<section>
+<div class="description">
     <div class="description-box">
-
-        <h2>Women's Clothing</h2>
+        <h2>Discover Women's Fashion</h2>
 
         <p>
-            Explore the latest women's fashion at Fashion Avenue.
-            Discover stylish tops, T-Shirts, shirts and jeans for
-            every occasion. From casual everyday wear to elegant
-            outfits, find the perfect styles to match your personality.
+            Explore the Women's Collection at Fashion Avenue.
+            Discover modern tops, T-shirts, shirts, jeans, dresses,
+            co-ord sets, skirts, ethnic wear, sarees, jackets,
+            activewear, footwear and accessories. From relaxed
+            everyday outfits to elegant occasion wear, find
+            fashion inspiration for every moment and personality.
         </p>
-
     </div>
-</section>
+</div>
+
+<!-- FOOTER -->
 
 <footer>
-    <p>&copy; 2026 Fashion Avenue</p>
-    <p>Designed with style and simplicity.</p>
+
+    <div class="footer-content">
+
+        <div>
+            <h2>Fashion<span> Avenue</span></h2>
+            <p>
+                Style, elegance and confidence.<br>
+                Discover fashion that expresses your personality.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="./home.html">Home</a></p>
+            <p><a href="./men.html">Men</a></p>
+            <p><a href="./women.html">Women</a></p>
+        </div>
+
+        <div>
+            <h3>Information</h3>
+            <p><a href="./about.html">About Us</a></p>
+            <p><a href="./offer.html">Offers</a></p>
+            <p><a href="./contact.html">Contact</a></p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Fashion Avenue. All Rights Reserved.</p>
+    </div>
+
 </footer>
+
+<script>
+
+/* RANDOM FASHION IMAGE LOADING */
+
+function randomFashionImage(tags, width = 700, height = 900) {
+
+    const lock = Math.floor(Math.random() * 100000000);
+
+    return `https://loremflickr.com/${width}/${height}/${tags}?lock=${lock}`;
+}
+
+/* LOAD DIFFERENT IMAGE FOR EVERY PRODUCT */
+
+document.querySelectorAll(".gallery-box img[data-tags]").forEach(function(img) {
+
+    const tags = img.dataset.tags;
+
+    img.src = randomFashionImage(tags);
+
+    img.onerror = function() {
+
+        img.onerror = null;
+
+        img.src = randomFashionImage("women,fashion,clothing");
+
+    };
+
+});
+
+/* RANDOM HERO IMAGE */
+
+const hero = document.querySelector(".hero");
+
+hero.style.backgroundImage =
+    `linear-gradient(90deg,#14291edc,#14291e55),url("${randomFashionImage("women,fashion,editorial",1600,700)}")`;
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {threshold:0.1});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+</script>
 
 </body>
 </html>
