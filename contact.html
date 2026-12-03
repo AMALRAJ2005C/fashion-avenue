@@ -1,171 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact - Fashion Avenue</title>
+<meta name="theme-color" content="#14291E">
+<title>Contact | Fashion Avenue</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{
-    box-sizing:border-box;
+:root {
+    --forest: #1F3D2B;
+    --deep-forest: #14291E;
+    --beige: #E8DCC4;
+    --cream: #F8F5EE;
+    --purple: #8B5CF6;
+    --purple-light: #A78BFA;
+    --text: #26352B;
+    --muted: #68756B;
 }
 
-body{
-    margin:0;
-    background-color:#f3f4f5;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.header{
-    align-items:center;
-    text-align:center;
-    padding:20px;
-    justify-content:center;
-    display:flex;
-    background-color:red;
+html {
+    scroll-behavior: smooth;
 }
 
-.logo{
-    width:200px;
-    height:200px;
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
-nav{
-    background-color:rgb(100,1,1);
-    text-align:center;
-    padding:20px;
+/* HEADER */
+
+.header {
+    min-height: 190px;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(139,92,246,0.22), transparent 35%),
+        linear-gradient(135deg, var(--deep-forest), var(--forest));
 }
 
-nav a{
-    text-decoration:none;
-    color:#D4AF37;
+.logo {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
 }
 
-h1{
-    color:#D4AF37;
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    color: var(--beige);
+    letter-spacing: 1px;
 }
 
-#A{
-    color:#F5F2EB;
+.brand-name span {
+    color: var(--purple-light);
 }
 
-h2{
-    text-align:center;
-    color:darkred;
-    padding:20px;
+.brand-tagline {
+    color: #D5DCCF;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 8px;
 }
 
-.contact{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    padding:20px;
-    flex-wrap:wrap;
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    padding: 17px 20px;
+    background: rgba(20,41,30,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
 }
 
-.contact-box{
-    width:350px;
-    background-color:#c91c05;
-    color:white;
-    padding:25px;
-    border-radius:10px;
-    text-align:center;
-    transition:.3s;
+nav a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    position: relative;
+    transition: 0.3s ease;
 }
 
-.contact-box:hover{
-    transform:translateY(-10px);
-    box-shadow:0 10px 20px rgba(0,0,0,.4);
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--purple-light);
+    transition: width 0.3s ease;
 }
 
-.contact-box h2{
-    color:#D4AF37;
-    padding:10px;
+nav a:hover {
+    color: var(--purple-light);
 }
 
-.contact-box p{
-    font-size:17px;
-    line-height:1.7;
+nav a:hover::after {
+    width: 100%;
 }
 
-form{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
+/* PAGE INTRO */
+
+.page-intro {
+    text-align: center;
+    padding: 55px 20px 30px;
 }
 
-input,textarea{
-    padding:12px;
-    border:0;
-    border-radius:5px;
-    font-size:16px;
+.eyebrow {
+    color: var(--purple);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
 }
 
-textarea{
-    height:120px;
-    resize:none;
+.page-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 46px);
+    color: var(--forest);
 }
 
-button{
-    padding:12px;
-    background-color:#D4AF37;
-    color:darkred;
-    border:0;
-    border-radius:5px;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
+.page-intro p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 15px;
 }
 
-button:hover{
-    background-color:#fff;
+.title-line {
+    width: 65px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--purple-light));
+    margin: 18px auto 0;
+    border-radius: 20px;
 }
 
-.info{
-    background-color:#8b0000;
-    color:white;
-    padding:25px;
-    margin:20px;
-    border-radius:10px;
-    text-align:center;
+/* CONTACT CARDS */
+
+.contact {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
+    padding: 20px 6% 55px;
+    flex-wrap: wrap;
 }
 
-.info h2{
-    color:#D4AF37;
-    padding:5px;
+.contact-box {
+    flex: 1 1 320px;
+    max-width: 440px;
+    background: var(--beige);
+    color: var(--text);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(31,61,43,0.08);
+    box-shadow: 0 8px 22px rgba(20,41,30,0.07);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
 }
 
-.info p{
-    font-size:17px;
+.contact-box:hover {
+    transform: translateY(-9px) perspective(800px) rotateX(2deg);
+    box-shadow: 0 18px 35px rgba(20,41,30,0.15);
 }
 
-@media(max-width:600px){
-    .header{
-        flex-direction:column;
+.contact-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.contact-box p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+    color: #465449;
+}
+
+.contact-box p b {
+    color: var(--forest);
+}
+
+.contact-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* CONTACT FORM */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid rgba(31,61,43,0.18);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.13);
+    background: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #899187;
+}
+
+textarea {
+    height: 125px;
+    resize: vertical;
+    min-height: 100px;
+}
+
+button {
+    padding: 14px;
+    background: linear-gradient(135deg, var(--purple), #7040D9);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(139,92,246,0.25);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(139,92,246,0.35);
+    background: linear-gradient(135deg, #A78BFA, var(--purple));
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* VISIT SECTION */
+
+.info {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(139,92,246,0.22), transparent 35%),
+        linear-gradient(135deg, var(--deep-forest), var(--forest));
+    color: var(--cream);
+    padding: 40px 20px;
+    margin: 10px 6% 55px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(20,41,30,0.12);
+}
+
+.info h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--beige);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.info p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #E4E9E1;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 28px 20px;
+    background: var(--deep-forest);
+    color: var(--beige);
+    text-align: center;
+    border-top: 3px solid var(--purple);
+}
+
+footer p {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+    nav {
+        gap: 23px;
     }
 
-    .logo{
-        width:130px;
-        height:130px;
+    .contact {
+        padding-left: 4%;
+        padding-right: 4%;
     }
 
-    nav{
-        padding:15px 5px;
+    .contact-box {
+        padding: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .header {
+        min-height: 135px;
+        padding: 15px;
+        gap: 12px;
     }
 
-    nav a{
-        font-size:14px;
+    .logo {
+        width: 90px;
+        height: 90px;
     }
 
-    .contact{
-        padding:15px;
+    .brand-name {
+        font-size: 32px;
     }
 
-    .contact-box{
-        width:100%;
+    .brand-tagline {
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
-    .info{
-        margin:15px;
+    nav {
+        position: relative;
+        justify-content: flex-start;
+        gap: 23px;
+        padding: 15px 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .page-intro {
+        padding: 38px 15px 25px;
+    }
+
+    .page-intro h1 {
+        font-size: 32px;
+    }
+
+    .page-intro p {
+        font-size: 13px;
+    }
+
+    .contact {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 18px 40px;
+    }
+
+    .contact-box {
+        width: 100%;
+        max-width: 100%;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .contact-box h2 {
+        font-size: 23px;
+    }
+
+    .contact-box p {
+        font-size: 14px;
+    }
+
+    input,
+    textarea {
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    .info {
+        margin: 10px 18px 40px;
+        padding: 30px 18px;
+        border-radius: 16px;
+    }
+
+    .info h2 {
+        font-size: 23px;
+    }
+
+    .info p {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 23px 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
 </style>
@@ -173,71 +452,137 @@ button:hover{
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-<div class="header">
-<img src="./logo.png" alt="" class="logo">
-<div>
-<h1 style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">
-Fashion<span id="A"> Avenue</span>
-</h1>
-</div>
-</div>
+    <div class="header">
+
+        <img src="./logo.png" alt="Fashion Avenue Logo" class="logo">
+
+        <div>
+            <h1 class="brand-name">
+                Fashion<span> Avenue</span>
+            </h1>
+            <p class="brand-tagline">Style Beyond Trends</p>
+        </div>
+
+    </div>
 </header>
 
+<!-- NAVIGATION -->
+
 <nav>
-<a href="./home.html">Home</a>
-&nbsp;&nbsp;
-<a href="./men.html">Men</a>
-&nbsp;&nbsp;
-<a href="./women.html">Women</a>
-&nbsp;&nbsp;
-<a href="./about.html">About Us</a>
-&nbsp;&nbsp;
-<a href="./offer.html">Offers</a>
-&nbsp;&nbsp;
-<a href="./contact.html">Contact</a>
+    <a href="./home.html">Home</a>
+    <a href="./men.html">Men</a>
+    <a href="./women.html">Women</a>
+    <a href="./about.html">About Us</a>
+    <a href="./offer.html">Offers</a>
+    <a href="./contact.html">Contact</a>
 </nav>
 
-<h2>CONTACT US</h2>
+<!-- PAGE INTRO -->
+
+<div class="page-intro">
+    <div class="eyebrow">We Are Here For You</div>
+    <h1>Contact Us</h1>
+    <p>Have a question? We'd love to hear from you.</p>
+    <div class="title-line"></div>
+</div>
+
+<!-- CONTACT SECTION -->
 
 <div class="contact">
 
-<div class="contact-box">
-<h2>GET IN TOUCH</h2>
-<p>Have questions about our products or offers? We'd love to hear from you.</p>
-<p><b>Phone:</b><br>+91 98765 43210</p>
-<p><b>Email:</b><br>fashionavenue@gmail.com</p>
-<p><b>Address:</b><br>Kochi, Kerala, India</p>
+    <!-- CONTACT INFORMATION -->
+
+    <div class="contact-box">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            Have questions about our products or offers?
+            We'd love to hear from you.
+        </p>
+
+        <p>
+            <b>Phone:</b><br>
+            +91 98765 43210
+        </p>
+
+        <p>
+            <b>Email:</b><br>
+            fashionavenue@gmail.com
+        </p>
+
+        <p>
+            <b>Address:</b><br>
+            Kochi, Kerala, India
+        </p>
+
+    </div>
+
+    <!-- MESSAGE FORM -->
+
+    <div class="contact-box">
+
+        <h2>Send Message</h2>
+
+        <form action="#" method="post">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                autocomplete="name"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                required
+            >
+
+            <textarea
+                name="message"
+                placeholder="Your Message"
+                required
+            ></textarea>
+
+            <button type="submit">SEND MESSAGE</button>
+
+        </form>
+
+    </div>
+
 </div>
 
-<div class="contact-box">
-<h2>SEND MESSAGE</h2>
-
-<form>
-<input type="text" placeholder="Your Name" required>
-<input type="email" placeholder="Your Email" required>
-<input type="text" placeholder="Subject" required>
-<textarea placeholder="Your Message" required></textarea>
-<button type="submit">SEND MESSAGE</button>
-</form>
-
-</div>
-
-</div>
+<!-- VISIT SECTION -->
 
 <div class="info">
-<h2>VISIT FASHION AVENUE</h2>
-<p>Monday - Saturday: 10:00 AM - 8:00 PM</p>
-<p>Sunday: 11:00 AM - 6:00 PM</p>
-<p>We are always happy to help you find your perfect style.</p>
+
+    <h2>Visit Fashion Avenue</h2>
+
+    <p>Monday - Saturday: 10:00 AM - 8:00 PM</p>
+    <p>Sunday: 11:00 AM - 6:00 PM</p>
+    <p>We are always happy to help you find your perfect style.</p>
+
 </div>
 
+<!-- FOOTER -->
 
-<footer style="padding: 30px; background-color: black; color: #D4AF37; text-align: center;">
-
-        <p>&copy; 2026 FashionAvenue</p>
-
-    </footer>
+<footer>
+    <p>&copy; 2026 Fashion Avenue. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
