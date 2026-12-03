@@ -5,795 +5,636 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Fashion Avenue | Fashion Studio</title>
+<title>Fashion Avenue | Luxury Fashion</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --forest:#1F3D2B;
-    --deep:#14291E;
-    --beige:#E8DCC4;
-    --cream:#F8F5EE;
-    --purple:#8B5CF6;
-    --purple-light:#BBA1F9;
-    --text:#25352B;
+    --dark: #171914;
+    --olive: #424B37;
+    --cream: #F8F6F0;
+    --beige: #E9E2D5;
+    --muted: #77776D;
+    --gold: #B49A70;
 }
 
 * {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-    scroll-behavior:smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-    background:var(--cream);
-    color:var(--text);
-    font-family:'DM Sans',sans-serif;
-    overflow-x:hidden;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 }
 
-a {
-    text-decoration:none;
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: var(--dark);
+    color: #E9E2D5;
+    text-align: center;
+    padding: 11px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
 }
 
 /* HEADER */
 
 .header {
-    min-height:145px;
-    background:
-    radial-gradient(circle at 85% 20%,#8B5CF633,transparent 35%),
-    linear-gradient(120deg,var(--deep),var(--forest));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:20px;
-    padding:20px;
-    position:relative;
-    overflow:hidden;
-}
-
-.header::before {
-    content:"";
-    position:absolute;
-    width:300px;
-    height:300px;
-    border:1px solid #ffffff20;
-    border-radius:50%;
-    right:8%;
-    top:-190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 20px;
+    background: var(--cream);
 }
 
 .logo {
-    width:100px;
-    height:100px;
-    object-fit:contain;
-    filter:drop-shadow(0 8px 12px #0005);
-    animation:float 4s ease-in-out infinite;
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
 }
 
 .brand {
-    z-index:1;
+    text-align: left;
 }
 
 .brand h1 {
-    font:800 clamp(32px,5vw,50px) 'Playfair Display',serif;
-    color:var(--beige);
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 1px;
 }
 
 .brand h1 span {
-    color:var(--purple-light);
+    color: var(--gold);
 }
 
 .brand p {
-    color:#ddd2bf;
-    letter-spacing:4px;
-    font-size:10px;
-    margin-top:7px;
-}
-
-@keyframes float {
-    50% {transform:translateY(-8px);}
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-top: 5px;
 }
 
 /* NAVIGATION */
 
 nav {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:35px;
-    padding:19px;
-    background:var(--deep);
-    position:sticky;
-    top:0;
-    z-index:100;
-    box-shadow:0 5px 20px #0002;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 42px;
+    padding: 19px;
+    background: var(--cream);
+    border-top: 1px solid #E9E5DC;
+    border-bottom: 1px solid #E9E5DC;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav a {
-    color:var(--beige);
-    font-size:13px;
-    font-weight:700;
-    transition:.3s;
-    white-space:nowrap;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
 }
 
 nav a:hover,
 nav a.active {
-    color:var(--purple-light);
+    color: var(--gold);
 }
 
 /* HERO */
 
 .hero {
-    min-height:570px;
-    background:
-    linear-gradient(90deg,#14291edc,#14291e30),
-    url('./main.png') center/cover no-repeat;
-    display:flex;
-    align-items:center;
-    padding:8%;
-    position:relative;
+    height: 590px;
+    position: relative;
+    overflow: hidden;
+    background: #D9D0C0;
 }
 
-.hero-content {
-    max-width:570px;
-    color:white;
-    animation:slideUp 1s ease;
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1s ease;
 }
 
-.hero-content .tag {
-    color:#D7C5FF;
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:5px;
-    text-transform:uppercase;
+.hero:hover img {
+    transform: scale(1.025);
 }
 
-.hero-content h2 {
-    font:800 clamp(42px,6vw,75px) 'Playfair Display',serif;
-    line-height:1.12;
-    margin:20px 0;
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15,18,14,0.68),
+        rgba(15,18,14,0.12) 75%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8%;
+    color: white;
 }
 
-.hero-content h2 span {
-    color:var(--beige);
+.hero-overlay .eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    color: #E6D5B5;
 }
 
-.hero-content p {
-    max-width:430px;
-    line-height:1.8;
-    color:#eee;
-    font-size:14px;
+.hero-overlay h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.12;
+    max-width: 650px;
+}
+
+.hero-overlay p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 22px;
+    color: #E9E5DD;
 }
 
 .hero-btn {
-    display:inline-block;
-    background:var(--beige);
-    color:var(--deep);
-    padding:15px 30px;
-    border-radius:30px;
-    margin-top:30px;
-    font-size:13px;
-    font-weight:800;
-    transition:.3s;
+    margin-top: 32px;
+    display: inline-block;
+    padding: 16px 32px;
+    background: var(--cream);
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
 }
 
 .hero-btn:hover {
-    background:var(--purple-light);
-    transform:translateY(-5px);
+    background: var(--gold);
+    color: white;
+    transform: translateY(-4px);
 }
 
-/* COMMON SECTIONS */
+/* COMMON SECTION */
 
 .section {
-    padding:85px 6%;
+    padding: 90px 7%;
 }
 
-.heading {
-    text-align:center;
-    margin-bottom:45px;
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
 }
 
-.heading small {
-    color:var(--purple);
-    letter-spacing:4px;
-    font-size:11px;
-    font-weight:800;
-    text-transform:uppercase;
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-.heading h2 {
-    font:700 clamp(30px,4vw,43px) 'Playfair Display',serif;
-    color:var(--forest);
-    margin-top:12px;
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 500;
+    margin-top: 12px;
 }
 
-.heading p {
-    font-size:13px;
-    color:#777;
-    margin-top:12px;
-    line-height:1.7;
+.section-heading p.description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
 }
 
-.line {
-    width:65px;
-    height:3px;
-    background:var(--purple);
-    margin:17px auto;
-    border-radius:5px;
-}
+/* COLLECTION */
 
-/* COLLECTIONS */
-
-.collections {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:22px;
-    max-width:1350px;
-    margin:auto;
+.collection-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
 }
 
 .collection-card {
-    position:relative;
-    height:330px;
-    overflow:hidden;
-    border-radius:16px;
-    background:#e8dcc4;
-    box-shadow:0 8px 22px #00000012;
-    transition:.45s;
-}
-
-.collection-card:hover {
-    transform:translateY(-9px) perspective(900px) rotateX(2deg);
-    box-shadow:0 18px 30px #00000022;
+    position: relative;
+    height: 540px;
+    overflow: hidden;
+    background: var(--beige);
 }
 
 .collection-card img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:.7s;
-    display:block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
 }
 
 .collection-card:hover img {
-    transform:scale(1.09);
+    transform: scale(1.07);
 }
 
 .collection-card::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(transparent 30%,#14291edc);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.7),
+        transparent 60%
+    );
 }
 
-.collection-info {
-    position:absolute;
-    z-index:2;
-    bottom:22px;
-    left:20px;
-    color:white;
+.collection-content {
+    position: absolute;
+    bottom: 42px;
+    left: 38px;
+    z-index: 2;
+    color: white;
 }
 
-.collection-info h3 {
-    font:700 23px 'Playfair Display',serif;
+.collection-content span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #E5D2B2;
 }
 
-.collection-info a {
-    display:inline-block;
-    color:var(--beige);
-    font-size:11px;
-    font-weight:800;
-    margin-top:9px;
-    letter-spacing:1px;
+.collection-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    font-weight: 500;
+    margin: 10px 0 20px;
 }
 
-/* FASHION STUDIO */
-
-.fashion-studio {
-    background:#eee8dc;
+.collection-link {
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid white;
+    padding-bottom: 8px;
+    transition: 0.3s;
 }
 
-.generator {
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:.8fr 1.2fr;
-    gap:30px;
-    background:#fffdf8;
-    padding:25px;
-    border-radius:22px;
-    box-shadow:0 15px 40px #14291e12;
+.collection-link:hover {
+    color: #E4C99E;
+    border-color: #E4C99E;
 }
 
-.generator-controls {
-    padding:25px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
+/* BRAND MESSAGE */
+
+.brand-message {
+    padding: 85px 20px;
+    text-align: center;
+    background: var(--olive);
+    color: white;
 }
 
-.generator-controls label {
-    font-size:13px;
-    font-weight:700;
-    color:var(--forest);
-    margin:15px 0 8px;
+.brand-message .eyebrow {
+    color: #D7BD94;
 }
 
-.generator-controls select {
-    padding:14px;
-    border:1px solid #d8d0c2;
-    border-radius:9px;
-    background:var(--cream);
-    color:var(--text);
-    font-family:inherit;
-    outline:none;
-    cursor:pointer;
+.brand-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 500;
+    max-width: 750px;
+    margin: 18px auto;
+    line-height: 1.35;
 }
 
-.generator-controls button {
-    margin-top:25px;
-    border:none;
-    background:var(--forest);
-    color:white;
-    padding:16px;
-    border-radius:30px;
-    font-weight:700;
-    font-family:inherit;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.generator-controls button:hover {
-    background:var(--purple);
-    transform:translateY(-4px);
-    box-shadow:0 8px 20px #8B5CF633;
-}
-
-.generator-controls button:disabled {
-    opacity:.6;
-    cursor:wait;
-    transform:none;
-}
-
-.generator-controls p {
-    font-size:11px;
-    color:#888;
-    margin-top:15px;
-    text-align:center;
-}
-
-.generated-result {
-    overflow:hidden;
-    border-radius:16px;
-    background:var(--beige);
-    min-width:0;
-}
-
-.generated-result img {
-    width:100%;
-    height:420px;
-    object-fit:cover;
-    display:block;
-    background:#e8dcc4;
-    transition:opacity .3s;
-}
-
-.result-info {
-    padding:22px;
-}
-
-.result-info span {
-    color:var(--purple);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:2px;
-}
-
-.result-info h3 {
-    font:700 27px 'Playfair Display',serif;
-    color:var(--forest);
-    margin:10px 0;
-}
-
-.result-info p {
-    font-size:13px;
-    color:#666;
-    line-height:1.7;
-}
-
-@keyframes resultIn {
-    from {opacity:0;transform:translateY(12px);}
-    to {opacity:1;transform:translateY(0);}
-}
-
-.generated-result.animate {
-    animation:resultIn .5s ease;
-}
-
-/* PROMOTION */
-
-.promo {
-    margin:0 6% 70px;
-    padding:55px 30px;
-    text-align:center;
-    background:linear-gradient(120deg,var(--deep),var(--forest));
-    border-radius:20px;
-    color:white;
-}
-
-.promo small {
-    color:var(--purple-light);
-    letter-spacing:4px;
-    font-weight:800;
-}
-
-.promo h2 {
-    font:700 clamp(30px,4vw,45px) 'Playfair Display',serif;
-    margin:15px 0;
-}
-
-.promo p {
-    color:#ddd;
-    font-size:13px;
-    line-height:1.8;
+.brand-message p {
+    color: #D6D8D0;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
 /* TRENDING */
 
-.trending {
-    background:#EFE8D9;
+.trending-section {
+    background: var(--beige);
 }
 
-.products {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:22px;
-    max-width:1350px;
-    margin:auto;
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
 }
 
 .product-card {
-    background:var(--cream);
-    padding:12px;
-    border-radius:16px;
-    box-shadow:0 8px 22px #00000010;
-    transition:.4s;
+    background: var(--cream);
+    padding: 12px;
+    transition: 0.4s;
+    overflow: hidden;
 }
 
 .product-card:hover {
-    transform:translateY(-8px);
-    box-shadow:0 18px 30px #00000020;
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
 }
 
 .product-image {
-    height:290px;
-    overflow:hidden;
-    border-radius:12px;
-    background:#e7e0d4;
-    position:relative;
+    position: relative;
+    overflow: hidden;
+    height: 390px;
+    background: #E5DED1;
 }
 
 .product-image img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:.5s;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
 }
 
-.product-card:hover img {
-    transform:scale(1.07);
+.product-card:hover .product-image img {
+    transform: scale(1.06);
 }
 
-.product-label {
-    position:absolute;
-    top:12px;
-    left:12px;
-    background:var(--forest);
-    color:white;
-    padding:6px 11px;
-    border-radius:20px;
-    font-size:10px;
-    font-weight:700;
-    z-index:2;
+.product-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--cream);
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-.product-card h3 {
-    font:700 20px 'Playfair Display',serif;
-    color:var(--forest);
-    margin:16px 5px 5px;
+.product-info {
+    padding: 22px 12px 15px;
 }
 
-.product-card p {
-    color:#777;
-    font-size:12px;
-    margin:0 5px 12px;
+.product-info span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
 }
 
-.product-link {
-    display:block;
-    background:var(--forest);
-    color:white;
-    padding:11px;
-    text-align:center;
-    border-radius:25px;
-    font-size:12px;
-    font-weight:700;
-    margin:10px 3px 3px;
-    transition:.3s;
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin-top: 9px;
 }
 
-.product-link:hover {
-    background:var(--purple);
+.product-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
 }
 
-/* NEW ARRIVALS */
+/* EXPLORE BUTTON */
 
-.arrival {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:35px;
-    max-width:1200px;
-    margin:auto;
-    align-items:center;
+.explore-wrap {
+    text-align: center;
+    margin-top: 45px;
 }
 
-.arrival img {
-    width:100%;
-    height:400px;
-    object-fit:cover;
-    border-radius:18px;
-    box-shadow:0 12px 30px #0002;
+.explore-btn {
+    display: inline-block;
+    padding: 16px 38px;
+    background: var(--dark);
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
 }
 
-.arrival-text small {
-    color:var(--purple);
-    letter-spacing:4px;
-    font-weight:800;
-}
-
-.arrival-text h2 {
-    font:700 clamp(30px,4vw,46px) 'Playfair Display',serif;
-    color:var(--forest);
-    margin:17px 0;
-}
-
-.arrival-text p {
-    font-size:14px;
-    line-height:1.9;
-    color:#666;
-}
-
-.arrival-text a {
-    display:inline-block;
-    background:var(--forest);
-    color:white;
-    padding:13px 25px;
-    border-radius:30px;
-    margin-top:22px;
-    font-size:13px;
-    font-weight:700;
-    transition:.3s;
-}
-
-.arrival-text a:hover {
-    background:var(--purple);
-    transform:translateY(-3px);
+.explore-btn:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
 }
 
 /* FOOTER */
 
 footer {
-    background:var(--deep);
-    color:var(--beige);
-    padding:50px 7% 20px;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 55px 20px 25px;
 }
 
-.footer-content {
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr;
-    gap:35px;
-    max-width:1200px;
-    margin:auto;
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
 }
 
-footer h2 {
-    font:700 26px 'Playfair Display',serif;
-    margin-bottom:15px;
+.footer-brand span {
+    color: var(--gold);
 }
 
-footer h2 span {
-    color:var(--purple-light);
-}
-
-footer h3 {
-    font-size:14px;
-    margin-bottom:15px;
-}
-
-footer p, footer a {
-    font-size:12px;
-    color:#c9c1b4;
-    line-height:2;
-}
-
-footer a:hover {
-    color:var(--purple-light);
+footer p {
+    color: #AAA99F;
+    font-size: 11px;
+    margin-top: 15px;
+    letter-spacing: 1px;
 }
 
 .footer-bottom {
-    border-top:1px solid #ffffff20;
-    margin-top:35px;
-    padding-top:20px;
-    text-align:center;
+    border-top: 1px solid #383A32;
+    margin-top: 35px;
+    padding-top: 20px;
+    font-size: 10px;
+    color: #99998E;
 }
 
-/* ANIMATIONS */
-
-@keyframes slideUp {
-    from {opacity:0;transform:translateY(30px);}
-    to {opacity:1;transform:translateY(0);}
-}
+/* REVEAL ANIMATION */
 
 .reveal {
-    opacity:0;
-    transform:translateY(30px);
-    transition:opacity .8s ease,transform .8s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
 .reveal.show {
-    opacity:1;
-    transform:translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
-/* TABLET */
+/* RESPONSIVE */
 
-@media(max-width:950px) {
-    .collections {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    .products {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:600px) {
-    .header {
-        min-height:110px;
-        gap:10px;
-    }
-
-    .logo {
-        width:70px;
-        height:70px;
-    }
-
-    .brand h1 {
-        font-size:29px;
-    }
-
-    .brand p {
-        font-size:8px;
-        letter-spacing:2px;
-    }
-
+@media(max-width: 768px) {
     nav {
-        justify-content:flex-start;
-        gap:23px;
-        overflow-x:auto;
-        scrollbar-width:none;
-        padding:15px 18px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 28px;
+        scrollbar-width: none;
     }
 
     nav::-webkit-scrollbar {
-        display:none;
-    }
-
-    nav a {
-        font-size:12px;
+        display: none;
     }
 
     .hero {
-        min-height:470px;
-        padding:35px 23px;
-    }
-
-    .hero-content h2 {
-        font-size:45px;
+        height: 460px;
     }
 
     .section {
-        padding:55px 17px;
-    }
-
-    .collections {
-        gap:13px;
+        padding: 65px 5%;
     }
 
     .collection-card {
-        height:240px;
+        height: 420px;
     }
 
-    .collection-info {
-        left:12px;
-        bottom:14px;
+    .collection-content {
+        left: 22px;
+        bottom: 28px;
     }
 
-    .collection-info h3 {
-        font-size:18px;
-    }
-
-    .generator {
-        grid-template-columns:1fr;
-        padding:12px;
-        gap:15px;
-    }
-
-    .generator-controls {
-        padding:15px;
-    }
-
-    .generated-result img {
-        height:350px;
-    }
-
-    .products {
-        gap:13px;
-    }
-
-    .product-card {
-        padding:8px;
+    .collection-content h3 {
+        font-size: 30px;
     }
 
     .product-image {
-        height:210px;
+        height: 290px;
     }
 
-    .product-card h3 {
-        font-size:17px;
-    }
-
-    .promo {
-        margin:0 15px 45px;
-        padding:45px 17px;
-    }
-
-    .arrival {
-        grid-template-columns:1fr;
-        gap:22px;
-    }
-
-    .arrival img {
-        height:280px;
-    }
-
-    .footer-content {
-        grid-template-columns:1fr;
-        gap:25px;
+    .product-info h3 {
+        font-size: 19px;
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation:none!important;
-        transition:none!important;
-        scroll-behavior:auto!important;
+@media(max-width: 520px) {
+    .announcement {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .header {
+        padding: 17px 10px;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand h1 {
+        font-size: 27px;
+    }
+
+    .brand p {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        gap: 24px;
+        padding: 16px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .hero {
+        height: 390px;
+    }
+
+    .hero-overlay {
+        padding: 7%;
+    }
+
+    .hero-overlay h2 {
+        font-size: 43px;
+    }
+
+    .hero-overlay p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .hero-btn {
+        padding: 14px 22px;
+    }
+
+    .section {
+        padding: 55px 17px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .collection-card {
+        height: 390px;
+    }
+
+    .collection-content h3 {
+        font-size: 34px;
+    }
+
+    .brand-message {
+        padding: 65px 22px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .product-image {
+        height: 390px;
+    }
+
+    .product-info {
+        padding: 18px 10px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 
     .reveal {
-        opacity:1;
-        transform:none;
+        opacity: 1;
+        transform: none;
     }
 }
 </style>
@@ -801,15 +642,23 @@ footer a:hover {
 
 <body>
 
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    Discover timeless style · Explore the latest collection
+</div>
+
 <!-- HEADER -->
 
 <header class="header">
+
     <img src="./logo.png" alt="Fashion Avenue Logo" class="logo">
 
     <div class="brand">
         <h1>Fashion<span> Avenue</span></h1>
-        <p>STYLE • ELEGANCE • CONFIDENCE</p>
+        <p>STYLE · ELEGANCE · CONFIDENCE</p>
     </div>
+
 </header>
 
 <!-- NAVIGATION -->
@@ -828,276 +677,185 @@ footer a:hover {
 <!-- HERO -->
 
 <section class="hero">
-    <div class="hero-content">
-        <p class="tag">The New Fashion Experience</p>
 
-        <h2>Dress Well.<br><span>Live Better.</span></h2>
+    <img src="./main.png" alt="Fashion Avenue Fashion Campaign">
 
-        <p>
-            Discover your perfect look with modern collections,
-            timeless elegance and everyday fashion inspiration.
-        </p>
+    <div class="hero-overlay">
 
-        <a href="#collections" class="hero-btn">
-            EXPLORE COLLECTIONS →
+        <span class="eyebrow">THE NEW COLLECTION</span>
+
+        <h2>Redefine<br>Your Style.</h2>
+
+        <p>Discover fashion that speaks without saying a word.</p>
+
+        <a href="./women.html" class="hero-btn">
+            Discover Collection →
         </a>
+
     </div>
+
 </section>
 
 <!-- COLLECTIONS -->
 
-<section class="section" id="collections">
+<section class="section">
 
-    <div class="heading reveal">
-        <small>Find Your Look</small>
+    <div class="section-heading reveal">
+        <span class="eyebrow">CURATED FOR YOU</span>
         <h2>Explore Our Collections</h2>
-        <div class="line"></div>
-        <p>Fashion for every mood, moment and personality.</p>
+        <p class="description">
+            Contemporary fashion. Timeless expression.
+        </p>
     </div>
 
-    <div class="collections">
+    <div class="collection-grid">
 
         <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="men,fashion,model" src="https://loremflickr.com/600/800/men,fashion" alt="Men's Wear">
-            <div class="collection-info">
-                <h3>Men's Wear</h3>
-                <a href="./men.html">EXPLORE →</a>
+
+            <img src="./men1.png" alt="Men's Fashion Collection">
+
+            <div class="collection-content">
+
+                <span>THE MODERN GENTLEMAN</span>
+
+                <h3>Men's Edit</h3>
+
+                <a href="./men.html" class="collection-link">
+                    Explore Collection →
+                </a>
+
             </div>
+
         </div>
 
         <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="women,fashion,model" src="https://loremflickr.com/600/800/women,fashion" alt="Women's Wear">
-            <div class="collection-info">
-                <h3>Women's Wear</h3>
-                <a href="./women.html">EXPLORE →</a>
-            </div>
-        </div>
 
-        <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="tshirt,fashion,clothing" src="https://loremflickr.com/600/800/tshirt,fashion" alt="T-Shirts">
-            <div class="collection-info">
-                <h3>T-Shirts</h3>
-                <a href="./men.html">EXPLORE →</a>
-            </div>
-        </div>
+            <img src="./women.png" alt="Women's Fashion Collection">
 
-        <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="jeans,denim,fashion" src="https://loremflickr.com/600/800/jeans,denim" alt="Jeans">
-            <div class="collection-info">
-                <h3>Jeans & Denim</h3>
-                <a href="./men.html">EXPLORE →</a>
-            </div>
-        </div>
+            <div class="collection-content">
 
-        <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="denim,jacket,fashion" src="https://loremflickr.com/600/800/denim,jacket" alt="Jackets">
-            <div class="collection-info">
-                <h3>Jackets</h3>
-                <a href="./men.html">EXPLORE →</a>
-            </div>
-        </div>
+                <span>EFFORTLESS ELEGANCE</span>
 
-        <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="hoodie,streetwear,fashion" src="https://loremflickr.com/600/800/hoodie,streetwear" alt="Hoodies">
-            <div class="collection-info">
-                <h3>Hoodies</h3>
-                <a href="./men.html">EXPLORE →</a>
-            </div>
-        </div>
+                <h3>Women's Edit</h3>
 
-        <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="dress,women,fashion" src="https://loremflickr.com/600/800/dress,women" alt="Dresses">
-            <div class="collection-info">
-                <h3>Dresses</h3>
-                <a href="./women.html">EXPLORE →</a>
-            </div>
-        </div>
+                <a href="./women.html" class="collection-link">
+                    Explore Collection →
+                </a>
 
-        <div class="collection-card reveal">
-            <img class="random-fashion" data-tags="fashion,accessories,style" src="https://loremflickr.com/600/800/fashion,accessories" alt="Accessories">
-            <div class="collection-info">
-                <h3>Accessories</h3>
-                <a href="./women.html">EXPLORE →</a>
             </div>
+
         </div>
 
     </div>
+
 </section>
 
-<!-- FASHION STUDIO -->
+<!-- BRAND MESSAGE -->
 
-<section class="section fashion-studio" id="fashion-studio">
+<section class="brand-message reveal">
 
-    <div class="heading reveal">
-        <small>CREATE YOUR LOOK</small>
-        <h2>Fashion Style Generator</h2>
-        <div class="line"></div>
-        <p>Discover a different outfit every time. Find your next favourite look!</p>
-    </div>
+    <span class="eyebrow">OUR PHILOSOPHY</span>
 
-    <div class="generator">
+    <h2>Fashion is not just what you wear. It's how you express who you are.</h2>
 
-        <div class="generator-controls">
-
-            <h3 style="font-family:'Playfair Display';font-size:25px;color:#1F3D2B;">
-                Find Your Style
-            </h3>
-
-            <label for="gender">Choose Collection</label>
-
-            <select id="gender">
-                <option value="all">All Collections</option>
-                <option value="men">Men</option>
-                <option value="women">Women</option>
-                <option value="unisex">Unisex</option>
-            </select>
-
-            <label for="style">Choose Your Style</label>
-
-            <select id="style">
-                <option value="all">Surprise Me</option>
-                <option value="casual">Casual</option>
-                <option value="streetwear">Streetwear</option>
-                <option value="formal">Formal</option>
-                <option value="party">Party Wear</option>
-                <option value="traditional">Traditional</option>
-            </select>
-
-            <button id="generateButton" onclick="generateOutfit()">
-                ✨ Generate Random Outfit
-            </button>
-
-            <p id="generatorStatus" aria-live="polite">
-                Not your style? Generate another look!
-            </p>
-
-        </div>
-
-        <div class="generated-result" id="result">
-
-            <img
-                id="outfitImage"
-                src="https://loremflickr.com/900/1100/fashion"
-                alt="Random fashion inspiration">
-
-            <div class="result-info">
-
-                <span>YOUR STYLE INSPIRATION</span>
-
-                <h3 id="outfitName">Discover Your Look</h3>
-
-                <p id="outfitDescription">
-                    Select your preferences and generate a new outfit.
-                </p>
-
-                <br>
-
-                <span id="outfitCategory">FASHION AVENUE</span>
-
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- PROMOTION -->
-
-<section class="promo reveal">
-
-    <small>YOUR STYLE, YOUR STORY</small>
-
-    <h2>Make Every Outfit Count.</h2>
-
-    <p>
-        Explore fresh styles and create a look that speaks for you.
-    </p>
+    <p>DESIGNED FOR INDIVIDUALITY. CREATED FOR CONFIDENCE.</p>
 
 </section>
 
 <!-- TRENDING PRODUCTS -->
 
-<section class="section trending">
+<section class="section trending-section">
 
-    <div class="heading reveal">
-        <small>Popular Right Now</small>
-        <h2>Trending Products</h2>
-        <div class="line"></div>
-        <p>Discover the styles everyone is talking about.</p>
-    </div>
+    <div class="section-heading reveal">
 
-    <div class="products">
+        <span class="eyebrow">THE STYLE EDIT</span>
 
-        <div class="product-card reveal">
-            <div class="product-image">
-                <span class="product-label">TRENDING</span>
-                <img class="random-fashion" data-tags="oversized,tshirt,streetwear" src="https://loremflickr.com/600/800/oversized,tshirt" alt="Oversized T-Shirt">
-            </div>
-            <h3>Oversized T-Shirt</h3>
-            <p>Everyday Streetwear</p>
-            <a href="./men.html" class="product-link">Explore Product →</a>
-        </div>
+        <h2>Trending Now</h2>
 
-        <div class="product-card reveal">
-            <div class="product-image">
-                <span class="product-label">POPULAR</span>
-                <img class="random-fashion" data-tags="baggy,jeans,denim" src="https://loremflickr.com/600/800/baggy,jeans" alt="Baggy Jeans">
-            </div>
-            <h3>Baggy Jeans</h3>
-            <p>Modern Denim Collection</p>
-            <a href="./men.html" class="product-link">Explore Product →</a>
-        </div>
-
-        <div class="product-card reveal">
-            <div class="product-image">
-                <span class="product-label">NEW STYLE</span>
-                <img class="random-fashion" data-tags="denim,jacket,style" src="https://loremflickr.com/600/800/denim,jacket" alt="Denim Jacket">
-            </div>
-            <h3>Denim Jacket</h3>
-            <p>Classic Casual Wear</p>
-            <a href="./men.html" class="product-link">Explore Product →</a>
-        </div>
-
-        <div class="product-card reveal">
-            <div class="product-image">
-                <span class="product-label">FASHION PICK</span>
-                <img class="random-fashion" data-tags="elegant,dress,women" src="https://loremflickr.com/600/800/elegant,dress" alt="Elegant Dress">
-            </div>
-            <h3>Elegant Dress</h3>
-            <p>Contemporary Women's Wear</p>
-            <a href="./women.html" class="product-link">Explore Product →</a>
-        </div>
+        <p class="description">
+            The pieces everyone is talking about.
+        </p>
 
     </div>
-</section>
 
-<!-- NEW ARRIVALS -->
+    <div class="product-grid">
 
-<section class="section">
+        <div class="product-card reveal">
 
-    <div class="arrival reveal">
+            <div class="product-image">
 
-        <img
-            class="random-fashion"
-            data-tags="fashion,model,clothing"
-            src="https://loremflickr.com/900/700/fashion,model"
-            alt="New fashion collection">
+                <img src="./tshirt.png" alt="Oversized T-Shirt">
 
-        <div class="arrival-text">
+                <span class="product-tag">TRENDING</span>
 
-            <small>FRESH ARRIVALS</small>
+            </div>
 
-            <h2>Discover What's New</h2>
+            <div class="product-info">
 
-            <p>
-                Refresh your wardrobe with our latest fashion inspiration.
-                From relaxed everyday essentials to statement pieces,
-                find something that matches your style.
-            </p>
+                <span>CASUAL ESSENTIALS</span>
 
-            <a href="./offer.html">DISCOVER MORE →</a>
+                <h3>Oversized T-Shirt</h3>
+
+                <p>Relaxed fits. Effortless everyday style.</p>
+
+            </div>
 
         </div>
+
+        <div class="product-card reveal">
+
+            <div class="product-image">
+
+                <img src="./baggy jeans.png" alt="Baggy Jeans">
+
+                <span class="product-tag">POPULAR</span>
+
+            </div>
+
+            <div class="product-info">
+
+                <span>STREETWEAR EDIT</span>
+
+                <h3>Baggy Jeans</h3>
+
+                <p>Contemporary silhouettes with a bold attitude.</p>
+
+            </div>
+
+        </div>
+
+        <div class="product-card reveal">
+
+            <div class="product-image">
+
+                <img src="./denim jacket.png" alt="Denim Jacket">
+
+                <span class="product-tag">FAVOURITE</span>
+
+            </div>
+
+            <div class="product-info">
+
+                <span>TIMELESS CLASSICS</span>
+
+                <h3>Denim Jacket</h3>
+
+                <p>A wardrobe classic that never goes out of style.</p>
+
+            </div>
+
+        </div>
+
     </div>
+
+    <div class="explore-wrap reveal">
+
+        <a href="./men.html" class="explore-btn">
+            Explore All Collections →
+        </a>
+
+    </div>
+
 </section>
 
 </main>
@@ -1106,202 +864,27 @@ footer a:hover {
 
 <footer>
 
-    <div class="footer-content">
-
-        <div>
-            <h2>Fashion<span> Avenue</span></h2>
-            <p>
-                Style, elegance and confidence.<br>
-                Discover fashion that expresses your personality.
-            </p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <p><a href="./home.html">Home</a></p>
-            <p><a href="./men.html">Men</a></p>
-            <p><a href="./women.html">Women</a></p>
-        </div>
-
-        <div>
-            <h3>Information</h3>
-            <p><a href="./about.html">About Us</a></p>
-            <p><a href="./offer.html">Offers</a></p>
-            <p><a href="./contact.html">Contact</a></p>
-        </div>
-
+    <div class="footer-brand">
+        Fashion<span> Avenue</span>
     </div>
 
+    <p>STYLE · ELEGANCE · CONFIDENCE</p>
+
     <div class="footer-bottom">
-        <p>© 2026 Fashion Avenue. All Rights Reserved.</p>
+        © 2026 Fashion Avenue. All Rights Reserved.
     </div>
 
 </footer>
 
+<!-- JAVASCRIPT: SCROLL REVEAL -->
+
 <script>
 
-/* RANDOM IMAGE URL GENERATOR */
-
-function createRandomImage(tags, width = 900, height = 1100) {
-
-    const randomNumber = Math.floor(Math.random() * 1000000);
-
-    return `https://loremflickr.com/${width}/${height}/${tags}?lock=${randomNumber}`;
-}
-
-/* RANDOM FASHION GENERATOR */
-
-const fashionStyles = {
-    casual: "casual,fashion,outfit",
-    streetwear: "streetwear,urban,fashion",
-    formal: "formal,suit,fashion",
-    party: "partywear,fashion,dress",
-    traditional: "traditional,ethnic,fashion"
-};
-
-const fashionGenders = {
-    men: "men,menswear",
-    women: "women,womenswear",
-    unisex: "unisex,fashion"
-};
-
-let previousImage = "";
-
-function generateOutfit() {
-
-    const gender = document.getElementById("gender").value;
-    const style = document.getElementById("style").value;
-
-    const image = document.getElementById("outfitImage");
-    const result = document.getElementById("result");
-    const button = document.getElementById("generateButton");
-    const status = document.getElementById("generatorStatus");
-
-    const outfitName = document.getElementById("outfitName");
-    const outfitDescription = document.getElementById("outfitDescription");
-    const outfitCategory = document.getElementById("outfitCategory");
-
-    let tags = [];
-
-    if (gender === "all") {
-        tags.push("fashion", "style");
-    } else {
-        tags.push(fashionGenders[gender]);
-    }
-
-    if (style === "all") {
-        tags.push("outfit");
-    } else {
-        tags.push(fashionStyles[style]);
-    }
-
-    const imageTags = [...new Set(tags.join(",").split(","))].join(",");
-
-    let imageUrl = createRandomImage(imageTags);
-
-    if (imageUrl === previousImage) {
-        imageUrl = createRandomImage(imageTags);
-    }
-
-    previousImage = imageUrl;
-
-    const genderLabel = gender === "all"
-        ? "ALL COLLECTIONS"
-        : gender.toUpperCase();
-
-    const styleLabel = style === "all"
-        ? "SURPRISE STYLE"
-        : style.toUpperCase();
-
-    const names = {
-        casual: "Everyday Casual Look",
-        streetwear: "Urban Streetwear",
-        formal: "Modern Formal Look",
-        party: "Party Fashion",
-        traditional: "Traditional Elegance",
-        all: "Your Random Fashion Look"
-    };
-
-    outfitName.textContent = names[style];
-
-    outfitDescription.textContent =
-        "Discover a fresh fashion inspiration selected for your preferences. Generate another look to explore more styles.";
-
-    outfitCategory.textContent =
-        genderLabel + " • " + styleLabel;
-
-    button.disabled = true;
-    button.textContent = "Loading your look...";
-    status.textContent = "Finding a fresh fashion inspiration...";
-
-    image.style.opacity = "0.3";
-
-    let finished = false;
-
-    function finishLoading(success) {
-
-        if (finished) return;
-
-        finished = true;
-        button.disabled = false;
-        button.textContent = "✨ Generate Random Outfit";
-        image.style.opacity = "1";
-
-        if (success) {
-            status.textContent = "Your new look is ready! Generate another one.";
-        } else {
-            status.textContent = "Image unavailable. Please try generating again.";
-        }
-    }
-
-    image.onload = function() {
-        finishLoading(true);
-    };
-
-    image.onerror = function() {
-        image.onerror = null;
-        image.src = createRandomImage("fashion,outfit");
-        status.textContent = "Trying another fashion image...";
-    };
-
-    image.src = imageUrl;
-
-    result.classList.remove("animate");
-    void result.offsetWidth;
-    result.classList.add("animate");
-}
-
-/* LOAD A RANDOM OUTFIT WHEN PAGE OPENS */
-
-window.addEventListener("DOMContentLoaded", function() {
-
-    const image = document.getElementById("outfitImage");
-
-    image.src = createRandomImage("fashion,outfit");
-
-    image.onload = function() {
-        image.style.opacity = "1";
-    };
-
-});
-
-/* RANDOMISE COLLECTION AND PRODUCT IMAGES */
-
-document.querySelectorAll(".random-fashion").forEach(function(img) {
-
-    const tags = img.dataset.tags || "fashion,style";
-
-    img.src = createRandomImage(tags, 600, 800);
-
-});
-
-/* SCROLL REVEAL */
-
-const observer = new IntersectionObserver(entries => {
+const observer = new IntersectionObserver((entries) => {
 
     entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+        if(entry.isIntersecting) {
 
             entry.target.classList.add("show");
 
@@ -1311,10 +894,14 @@ const observer = new IntersectionObserver(entries => {
 
     });
 
-}, { threshold: 0.12 });
+}, {
+    threshold: 0.12
+});
 
 document.querySelectorAll(".reveal").forEach(element => {
+
     observer.observe(element);
+
 });
 
 </script>
