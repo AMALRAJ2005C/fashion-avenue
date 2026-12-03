@@ -1,324 +1,642 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>women</title>
+
+<title>Women's Collection | Fashion Avenue</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-    box-sizing:border-box;
+:root {
+    --forest: #1F3D2B;
+    --deep: #14291E;
+    --sand: #E8DCC4;
+    --cream: #F8F5EE;
+    --purple: #8B5CF6;
+    --purple-light: #A78BFA;
+    --text: #26382D;
+    --white: #FFFFFF;
 }
 
-body{
-    margin:0;
-    background-color:#f3f4f5;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.header{
-    align-items:center;
-    text-align:center;
-    padding:20px;
-    justify-content:center;
-    display:flex;
-    background-color:red;
+html {
+    scroll-behavior: smooth;
 }
 
-.logo{
-    width:200px;
-    height:200px;
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 }
 
-nav{
-    background-color:rgb(100,1,1);
-    text-align:center;
-    padding:20px;
+/* HEADER */
+
+.header {
+    min-height: 145px;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(139,92,246,.2), transparent 35%),
+        var(--forest);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
 }
 
-nav a{
-    text-decoration:none;
-    color:#D4AF37;
+.logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
 }
 
-h1{
-    color:#D4AF37;
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--sand);
+    letter-spacing: 1px;
 }
 
-#A{
-    color:#F5F2EB;
+#A {
+    color: var(--purple-light);
 }
 
-h2{
-    text-align:center;
-    color:darkred;
-    padding:20px;
+/* NAVIGATION */
+
+nav {
+    background: var(--deep);
+    padding: 19px 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 3vw, 35px);
+    flex-wrap: wrap;
 }
 
-h3{
-    text-align:center;
-    color:#fbfdff;
+nav a {
+    color: var(--sand);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s ease;
 }
 
-main{
-    text-align:center;
+nav a:hover {
+    color: var(--purple-light);
+    transform: translateY(-2px);
 }
 
-.gallery{
-    display:flex;
-    gap:30px;
-    overflow-x:auto;
-    justify-content:flex-start;
-    scroll-behavior:smooth;
-    padding:20px;
-    flex-wrap:nowrap;
+/* PAGE HERO */
+
+.page-title {
+    text-align: center;
+    padding: 55px 15px 30px;
 }
 
-.gallery-box{
-    flex:0 0 250px;
-    background-color:#c91c05;
-    color:#FFFDF8;
-    padding:5px;
-    border-radius:10px;
-    text-align:center;
-    transition:.3s;
+.page-title .eyebrow {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
 
-.gallery-box:hover{
-    transform:translateY(-10px);
-    box-shadow:0 10px 20px rgba(0,0,0,.4);
+.page-title h2 {
+    color: var(--forest);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 45px);
 }
 
-.gallery-box img{
-    width:100%;
-    height:250px;
-    object-fit:cover;
-    border-radius:10px;
+.page-title p {
+    margin-top: 12px;
+    color: #77766D;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
-.gallery-box h2{
-    color:whitesmoke;
-    padding:10px 5px;
-    margin:0;
-    font-size:20px;
+/* COLLECTION SECTIONS */
+
+main {
+    padding: 25px 0 35px;
 }
 
-.gallery-box h3{
-    margin:10px;
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 0 5%;
+    margin-bottom: 12px;
 }
 
-section{
-    padding:20px;
+.section-heading h2 {
+    color: var(--forest);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 3vw, 32px);
 }
 
-section h2{
-    text-align:left;
+.section-heading span {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
-section p{
-    font-size:17px;
-    line-height:1.7;
+/* PRODUCT GALLERY */
+
+.gallery {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 5% 30px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple) transparent;
 }
 
+.gallery-box {
+    flex: 0 0 250px;
+    background: var(--sand);
+    padding: 10px;
+    border-radius: 19px;
+    text-align: center;
+    scroll-snap-align: start;
 
-    .header{
-        flex-direction:column;
+    border: 1px solid rgba(31,61,43,.08);
+
+    box-shadow: 0 8px 20px rgba(31,61,43,.08);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.gallery-box:hover {
+    transform: translateY(-9px) scale(1.02);
+
+    box-shadow:
+        0 15px 30px rgba(31,61,43,.13),
+        0 5px 20px rgba(139,92,246,.17);
+}
+
+.gallery-box img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 13px;
+    transition: transform .4s ease;
+}
+
+.gallery-box:hover img {
+    transform: scale(.98);
+}
+
+.gallery-box h3 {
+    color: var(--forest);
+    padding: 15px 5px 5px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.price {
+    color: var(--purple);
+    font-size: 19px;
+    font-weight: 800;
+    margin: 8px 0 12px;
+}
+
+/* COLLECTION DESCRIPTION */
+
+section {
+    padding: 45px 8%;
+    margin: 25px auto;
+    max-width: 1150px;
+}
+
+.description-box {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(139,92,246,.17), transparent 35%),
+        var(--forest);
+
+    padding: clamp(28px, 5vw, 50px);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(31,61,43,.12);
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--sand);
+    margin-bottom: 18px;
+    font-size: 29px;
+}
+
+section p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #E8E4DB;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--deep);
+    color: var(--sand);
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--purple-light);
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+
+    .gallery {
+        padding-left: 25px;
+        padding-right: 25px;
     }
 
-    .logo{
-        width:130px;
-        height:130px;
+    .gallery-box {
+        flex: 0 0 230px;
     }
 
-    nav{
-        padding:15px 5px;
+    section {
+        padding: 35px 5%;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    body {
+        font-size: 14px;
     }
 
-    nav a{
-        font-size:14px;
+    .header {
+        min-height: 100px;
+        padding: 15px 10px;
+        gap: 12px;
     }
 
-    .gallery{
-        gap:20px;
-        padding:15px;
+    .logo {
+        width: 65px;
+        height: 65px;
     }
 
-    .gallery-box{
-        flex:0 0 230px;
+    .header h1 {
+        font-size: 29px;
     }
 
-    .gallery-box img{
-        height:230px;
+    /* Swipe navigation */
+
+    nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 22px;
+        padding: 16px 18px;
+        scrollbar-width: none;
     }
 
-    
+    nav::-webkit-scrollbar {
+        display: none;
+    }
 
+    nav a {
+        font-size: 13px;
+        flex-shrink: 0;
+    }
 
- footer{
-            padding: 30px;
-            background-color:black;
-            color: #D4AF37;
-            text-align: center;
-        }
+    /* Page heading */
+
+    .page-title {
+        padding: 38px 15px 20px;
+    }
+
+    .page-title h2 {
+        font-size: 30px;
+    }
+
+    .page-title p {
+        font-size: 13px;
+    }
+
+    /* Collection sections */
+
+    main {
+        padding: 20px 0;
+    }
+
+    .section-heading {
+        padding: 0 18px;
+        margin-bottom: 5px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .section-heading span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    /* Swipeable products */
+
+    .gallery {
+        gap: 15px;
+        padding: 15px 18px 25px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .gallery-box {
+        flex: 0 0 78%;
+        max-width: 260px;
+        padding: 9px;
+        border-radius: 16px;
+    }
+
+    .gallery-box img {
+        height: 220px;
+        border-radius: 12px;
+    }
+
+    .gallery-box h3 {
+        font-size: 16px;
+        padding-top: 12px;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    /* Description */
+
+    section {
+        padding: 25px 16px;
+        margin: 10px auto 25px;
+    }
+
+    .description-box {
+        padding: 27px 21px;
+        border-radius: 18px;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    section p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media(max-width: 360px) {
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .gallery-box {
+        flex: 0 0 85%;
+    }
+
+    .gallery-box img {
+        height: 195px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="header">
-<img src="./logo.png" alt="" class="logo">
-<div>
-<h1 style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">
-Fashion<span id="A"> Avenue</span>
-</h1>
-</div>
-</div>
+    <div class="header">
+
+        <img src="./logo.png"
+             alt="Fashion Avenue Logo"
+             class="logo">
+
+        <div>
+            <h1>Fashion<span id="A"> Avenue</span></h1>
+        </div>
+
+    </div>
 </header>
 
 <nav>
-<a href="./home.html">Home</a>
-&nbsp;&nbsp;
-<a href="./men.html">Men</a>
-&nbsp;&nbsp;
-<a href="./women.html">Women</a>
-&nbsp;&nbsp;
-<a href="./about.html">About Us</a>
-&nbsp;&nbsp;
-<a href="./offer.html">Offers</a>
-&nbsp;&nbsp;
-<a href="./contact.html">Contact</a>
+    <a href="./home.html">Home</a>
+    <a href="./men.html">Men</a>
+    <a href="./women.html">Women</a>
+    <a href="./about.html">About Us</a>
+    <a href="./offer.html">Offers</a>
+    <a href="./contact.html">Contact</a>
 </nav>
 
-<h2>WOMENS COLLECTION</h2>
+<div class="page-title">
+    <div class="eyebrow">FASHION AVENUE / 2026</div>
+    <h2>Women's Collection</h2>
+    <p>Discover your style. Express your individuality.</p>
+</div>
+
+<!-- T-SHIRTS -->
 
 <main>
-<h2 style="color:darkred">T-Shirts</h2>
 
-<div class="gallery">
+    <div class="section-heading">
+        <h2>T-Shirts</h2>
+        <span>01 / COLLECTION</span>
+    </div>
 
-<div class="gallery-box">
-<img src="./w1.png" alt="">
-<h2>Oversized T-Shirt</h2>
-<h3>&#8377;699</h3>
-</div>
+    <div class="gallery">
 
-<div class="gallery-box">
-<img src="./w2.png" alt="">
-<h2>Printed T-Shirt</h2>
-<h3>&#8377;599</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w1.png" alt="Oversized T-Shirt" loading="lazy">
+            <h3>Oversized T-Shirt</h3>
+            <div class="price">&#8377;699</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./w3.png" alt="">
-<h2>Crop T-Shirt</h2>
-<h3>&#8377;799</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w2.png" alt="Printed T-Shirt" loading="lazy">
+            <h3>Printed T-Shirt</h3>
+            <div class="price">&#8377;599</div>
+        </div>
 
-</div>
+        <div class="gallery-box">
+            <img src="./w3.png" alt="Crop T-Shirt" loading="lazy">
+            <h3>Crop T-Shirt</h3>
+            <div class="price">&#8377;799</div>
+        </div>
+
+    </div>
 </main>
+
+<!-- SHIRTS -->
 
 <main>
-<h2 style="color:darkred">Shirts</h2>
 
-<div class="gallery">
+    <div class="section-heading">
+        <h2>Shirts</h2>
+        <span>02 / COLLECTION</span>
+    </div>
 
-<div class="gallery-box">
-<img src="./w4.png" alt="">
-<h2>Relaxed Fit Shirt</h2>
-<h3>&#8377;1499</h3>
-</div>
+    <div class="gallery">
 
-<div class="gallery-box">
-<img src="./w5.png" alt="">
-<h2>Oversized Casual Shirt</h2>
-<h3>&#8377;1299</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w4.png" alt="Relaxed Fit Shirt" loading="lazy">
+            <h3>Relaxed Fit Shirt</h3>
+            <div class="price">&#8377;1499</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./w6.png" alt="">
-<h2>Regular Fit Shirt</h2>
-<h3>&#8377;1399</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w5.png" alt="Oversized Casual Shirt" loading="lazy">
+            <h3>Oversized Casual Shirt</h3>
+            <div class="price">&#8377;1299</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./w7.png" alt="">
-<h2>Denim Shirt</h2>
-<h3>&#8377;1599</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w6.png" alt="Regular Fit Shirt" loading="lazy">
+            <h3>Regular Fit Shirt</h3>
+            <div class="price">&#8377;1399</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./w8.png" alt="">
-<h2>Relaxed Fit Shirt</h2>
-<h3>&#8377;1699</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w7.png" alt="Denim Shirt" loading="lazy">
+            <h3>Denim Shirt</h3>
+            <div class="price">&#8377;1599</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./w9.png" alt="">
-<h2>Formal Shirt</h2>
-<h3>&#8377;1499</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./w8.png" alt="Relaxed Fit Shirt" loading="lazy">
+            <h3>Relaxed Fit Shirt</h3>
+            <div class="price">&#8377;1699</div>
+        </div>
 
-</div>
+        <div class="gallery-box">
+            <img src="./w9.png" alt="Formal Shirt" loading="lazy">
+            <h3>Formal Shirt</h3>
+            <div class="price">&#8377;1499</div>
+        </div>
+
+    </div>
 </main>
+
+<!-- JEANS -->
 
 <main>
-<h2 style="color:darkred">Jeans</h2>
 
-<div class="gallery">
+    <div class="section-heading">
+        <h2>Jeans</h2>
+        <span>03 / COLLECTION</span>
+    </div>
 
-<div class="gallery-box">
-<img src="./11.png" alt="">
-<h2>Regular Jeans</h2>
-<h3>&#8377;1499</h3>
-</div>
+    <div class="gallery">
 
-<div class="gallery-box">
-<img src="./22.png" alt="">
-<h2>Wide Leg Jeans</h2>
-<h3>&#8377;1599</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./11.png" alt="Regular Jeans" loading="lazy">
+            <h3>Regular Jeans</h3>
+            <div class="price">&#8377;1499</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./33.png" alt="">
-<h2>Mom Fit Jeans</h2>
-<h3>&#8377;1799</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./22.png" alt="Wide Leg Jeans" loading="lazy">
+            <h3>Wide Leg Jeans</h3>
+            <div class="price">&#8377;1599</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./44.png" alt="">
-<h2>Baggy Jeans</h2>
-<h3>&#8377;2599</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./33.png" alt="Mom Fit Jeans" loading="lazy">
+            <h3>Mom Fit Jeans</h3>
+            <div class="price">&#8377;1799</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./55.png" alt="">
-<h2>Ultra Wide Jeans</h2>
-<h3>&#8377;2599</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./44.png" alt="Baggy Jeans" loading="lazy">
+            <h3>Baggy Jeans</h3>
+            <div class="price">&#8377;2599</div>
+        </div>
 
-<div class="gallery-box">
-<img src="./66.png" alt="">
-<h2>Relaxed Jeans</h2>
-<h3>&#8377;2199</h3>
-</div>
+        <div class="gallery-box">
+            <img src="./55.png" alt="Ultra Wide Jeans" loading="lazy">
+            <h3>Ultra Wide Jeans</h3>
+            <div class="price">&#8377;2599</div>
+        </div>
 
-</div>
+        <div class="gallery-box">
+            <img src="./66.png" alt="Relaxed Jeans" loading="lazy">
+            <h3>Relaxed Jeans</h3>
+            <div class="price">&#8377;2199</div>
+        </div>
+
+    </div>
 </main>
+
+<!-- DESCRIPTION -->
 
 <section>
-<h2>WOMEN'S CLOTHING</h2>
-<p>
-Explore the latest women's fashion at Fashion Avenue. Discover stylish
-tops, T-Shirts, shirts and jeans for every occasion. From casual everyday
-wear to elegant outfits, find the perfect styles to match your personality.
-</p>
+    <div class="description-box">
+
+        <h2>Women's Clothing</h2>
+
+        <p>
+            Explore the latest women's fashion at Fashion Avenue.
+            Discover stylish tops, T-Shirts, shirts and jeans for
+            every occasion. From casual everyday wear to elegant
+            outfits, find the perfect styles to match your personality.
+        </p>
+
+    </div>
 </section>
 
-</body>
-
 <footer>
+    <p>&copy; 2026 Fashion Avenue</p>
+    <p>Designed with style and simplicity.</p>
+</footer>
 
-        <p>&copy; 2026 FashionAvenue</p>
-
-    </footer>
+</body>
 </html>
