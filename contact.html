@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14291E">
-<title>Contact | Fashion Avenue</title>
+
+<title>Contact Us | Fashion Avenue</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,438 +14,690 @@
 
 <style>
 :root {
-    --forest: #1F3D2B;
-    --deep-forest: #14291E;
-    --beige: #E8DCC4;
-    --cream: #F8F5EE;
-    --purple: #8B5CF6;
-    --purple-light: #A78BFA;
-    --text: #26352B;
-    --muted: #68756B;
+    --forest:#1F3D2B;
+    --deep:#14291E;
+    --beige:#E8DCC4;
+    --cream:#F8F5EE;
+    --purple:#8B5CF6;
+    --purple-light:#A78BFA;
+    --text:#26352B;
+    --muted:#68756B;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior:smooth;
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    overflow-x: hidden;
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    overflow-x:hidden;
 }
 
 /* HEADER */
 
 .header {
-    min-height: 190px;
-    padding: 22px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
+    min-height:175px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
     background:
-        radial-gradient(circle at 80% 20%, rgba(139,92,246,0.22), transparent 35%),
-        linear-gradient(135deg, var(--deep-forest), var(--forest));
+        radial-gradient(circle at 80% 20%,rgba(139,92,246,.22),transparent 35%),
+        linear-gradient(135deg,var(--deep),var(--forest));
+    position:relative;
+    overflow:hidden;
+}
+
+.header::before {
+    content:"";
+    position:absolute;
+    width:270px;
+    height:270px;
+    border:1px solid rgba(232,220,196,.15);
+    border-radius:50%;
+    right:8%;
+    top:-140px;
 }
 
 .logo {
-    width: 145px;
-    height: 145px;
-    object-fit: contain;
-    border-radius: 50%;
-    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    filter:drop-shadow(0 8px 15px rgba(0,0,0,.25));
+    animation:logoFloat 4s ease-in-out infinite;
+    z-index:1;
+}
+
+.brand {
+    z-index:1;
 }
 
 .brand-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 5vw, 55px);
-    color: var(--beige);
-    letter-spacing: 1px;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(32px,5vw,55px);
+    color:var(--beige);
+    letter-spacing:1px;
 }
 
 .brand-name span {
-    color: var(--purple-light);
+    color:var(--purple-light);
 }
 
 .brand-tagline {
-    color: #D5DCCF;
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-top: 8px;
+    color:#D5DCCF;
+    font-size:11px;
+    letter-spacing:4px;
+    margin-top:7px;
+}
+
+@keyframes logoFloat {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-8px); }
 }
 
 /* NAVIGATION */
 
 nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 38px;
-    padding: 17px 20px;
-    background: rgba(20,41,30,0.97);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:38px;
+    padding:18px 20px;
+    background:rgba(20,41,30,.97);
+    backdrop-filter:blur(12px);
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
 }
 
 nav a {
-    color: var(--beige);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    position: relative;
-    transition: 0.3s ease;
+    color:var(--beige);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+    position:relative;
+    transition:.3s;
 }
 
 nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    background: var(--purple-light);
-    transition: width 0.3s ease;
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-7px;
+    background:var(--purple-light);
+    transition:.3s;
 }
 
-nav a:hover {
-    color: var(--purple-light);
+nav a:hover,
+nav a.active {
+    color:var(--purple-light);
 }
 
-nav a:hover::after {
-    width: 100%;
+nav a:hover::after,
+nav a.active::after {
+    width:100%;
 }
 
-/* PAGE INTRO */
+/* HERO */
 
-.page-intro {
-    text-align: center;
-    padding: 55px 20px 30px;
+.hero {
+    min-height:360px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:var(--deep);
+}
+
+.hero img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.42;
+    display:block;
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+    padding:50px 20px;
+    max-width:750px;
+    animation:fadeUp 1s ease both;
+}
+
+.hero-content .eyebrow {
+    color:var(--purple-light);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:5px;
+    margin-bottom:15px;
+}
+
+.hero-content h1 {
+    font-family:'Playfair Display',serif;
+    color:var(--beige);
+    font-size:clamp(38px,6vw,65px);
+    margin-bottom:15px;
+}
+
+.hero-content p {
+    color:#E8E8E0;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    text-align:center;
+    margin-bottom:40px;
 }
 
 .eyebrow {
-    color: var(--purple);
-    text-transform: uppercase;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
+    color:var(--purple);
+    text-transform:uppercase;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:4px;
+    margin-bottom:12px;
 }
 
-.page-intro h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 46px);
-    color: var(--forest);
+.section-heading h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(29px,4vw,40px);
+    color:var(--forest);
 }
 
-.page-intro p {
-    color: var(--muted);
-    margin-top: 12px;
-    font-size: 15px;
+.section-line {
+    width:60px;
+    height:4px;
+    background:var(--purple);
+    margin:15px auto 0;
+    border-radius:10px;
 }
 
-.title-line {
-    width: 65px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--purple), var(--purple-light));
-    margin: 18px auto 0;
-    border-radius: 20px;
+/* CONTACT DETAILS */
+
+.contact-section {
+    padding:70px 6%;
 }
 
-/* CONTACT CARDS */
-
-.contact {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 28px;
-    padding: 20px 6% 55px;
-    flex-wrap: wrap;
+.contact-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+    max-width:1150px;
+    margin:auto;
 }
 
-.contact-box {
-    flex: 1 1 320px;
-    max-width: 440px;
-    background: var(--beige);
-    color: var(--text);
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    border: 1px solid rgba(31,61,43,0.08);
-    box-shadow: 0 8px 22px rgba(20,41,30,0.07);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    transform-style: preserve-3d;
+.contact-card {
+    background:var(--beige);
+    padding:32px 22px;
+    border-radius:18px;
+    text-align:center;
+    border:1px solid rgba(31,61,43,.08);
+    box-shadow:0 8px 22px rgba(20,41,30,.07);
+    transition:.4s;
+    transform-style:preserve-3d;
 }
 
-.contact-box:hover {
-    transform: translateY(-9px) perspective(800px) rotateX(2deg);
-    box-shadow: 0 18px 35px rgba(20,41,30,0.15);
+.contact-card:hover {
+    transform:perspective(900px) rotateX(3deg) translateY(-9px);
+    box-shadow:0 18px 35px rgba(20,41,30,.16);
 }
 
-.contact-box h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--forest);
-    font-size: 25px;
-    margin-bottom: 20px;
+.contact-icon {
+    width:65px;
+    height:65px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:var(--forest);
+    color:var(--purple-light);
+    font-size:27px;
 }
 
-.contact-box p {
-    font-size: 15px;
-    line-height: 1.8;
-    margin-bottom: 17px;
-    color: #465449;
+.contact-card h3 {
+    font-family:'Playfair Display',serif;
+    color:var(--forest);
+    font-size:22px;
+    margin-bottom:12px;
 }
 
-.contact-box p b {
-    color: var(--forest);
+.contact-card p {
+    color:#536052;
+    font-size:13px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
 }
 
-.contact-box p:last-child {
-    margin-bottom: 0;
+.contact-card a {
+    color:var(--forest);
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
 }
 
-/* CONTACT FORM */
+.contact-card a:hover {
+    color:var(--purple);
+}
+
+/* FORM SECTION */
+
+.form-section {
+    background:#EFE8D9;
+    padding:70px 6%;
+}
+
+.form-layout {
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:35px;
+    align-items:stretch;
+}
+
+.form-info {
+    background:linear-gradient(135deg,var(--deep),var(--forest));
+    padding:40px 30px;
+    border-radius:20px;
+    color:var(--beige);
+    position:relative;
+    overflow:hidden;
+}
+
+.form-info::after {
+    content:"";
+    position:absolute;
+    width:230px;
+    height:230px;
+    border:1px solid rgba(232,220,196,.15);
+    border-radius:50%;
+    right:-100px;
+    bottom:-100px;
+}
+
+.form-info h2 {
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.form-info > p {
+    color:#D8DCCF;
+    font-size:14px;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+
+.form-info h3 {
+    color:var(--purple-light);
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.form-info .note {
+    font-size:13px;
+    color:#D8DCCF;
+    line-height:1.8;
+}
+
+.form-card {
+    background:var(--cream);
+    padding:38px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(20,41,30,.09);
+}
+
+.form-card h2 {
+    font-family:'Playfair Display',serif;
+    color:var(--forest);
+    font-size:29px;
+    margin-bottom:8px;
+}
+
+.form-card .subtitle {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:25px;
+}
 
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field label {
+    color:var(--forest);
+    font-size:12px;
+    font-weight:700;
 }
 
 input,
-textarea {
-    width: 100%;
-    padding: 14px 15px;
-    border: 1px solid rgba(31,61,43,0.18);
-    border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    color: var(--text);
-    background: var(--cream);
-    outline: none;
-    transition: 0.3s ease;
+textarea,
+select {
+    width:100%;
+    padding:14px 15px;
+    border:1px solid rgba(31,61,43,.18);
+    border-radius:10px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    color:var(--text);
+    background:white;
+    outline:none;
+    transition:.3s;
 }
 
 input:focus,
-textarea:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(139,92,246,0.13);
-    background: white;
+textarea:focus,
+select:focus {
+    border-color:var(--purple);
+    box-shadow:0 0 0 3px rgba(139,92,246,.13);
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #899187;
+    color:#899187;
 }
 
 textarea {
-    height: 125px;
-    resize: vertical;
-    min-height: 100px;
+    min-height:135px;
+    resize:vertical;
 }
 
-button {
-    padding: 14px;
-    background: linear-gradient(135deg, var(--purple), #7040D9);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 7px 18px rgba(139,92,246,0.25);
-    transition: 0.3s ease;
+.submit-btn {
+    padding:15px;
+    background:linear-gradient(135deg,var(--purple),#7040D9);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:0 7px 18px rgba(139,92,246,.25);
+    transition:.3s;
 }
 
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(139,92,246,0.35);
-    background: linear-gradient(135deg, #A78BFA, var(--purple));
+.submit-btn:hover {
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px rgba(139,92,246,.35);
 }
 
-button:active {
-    transform: scale(0.98);
+.form-message {
+    color:var(--forest);
+    font-size:12px;
+    line-height:1.6;
+    display:none;
 }
 
-/* VISIT SECTION */
+/* BUSINESS HOURS */
 
-.info {
-    position: relative;
-    overflow: hidden;
+.hours-section {
+    padding:70px 6%;
+}
+
+.hours-card {
+    max-width:850px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(20,41,30,.08);
+}
+
+.hours-image {
+    min-height:320px;
+}
+
+.hours-image img {
+    width:100%;
+    height:100%;
+    min-height:320px;
+    object-fit:cover;
+    display:block;
+}
+
+.hours-content {
+    padding:35px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.hours-content h2 {
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    color:var(--forest);
+    margin-bottom:22px;
+}
+
+.hours-row {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px 0;
+    border-bottom:1px solid #E8E8DF;
+    font-size:13px;
+}
+
+.hours-row:last-child {
+    border-bottom:none;
+}
+
+.hours-row span:first-child {
+    color:var(--forest);
+    font-weight:700;
+}
+
+.hours-row span:last-child {
+    color:var(--muted);
+    text-align:right;
+}
+
+/* FINAL MESSAGE */
+
+.final-banner {
+    margin:10px 6% 65px;
+    padding:45px 25px;
+    border-radius:20px;
+    text-align:center;
     background:
-        radial-gradient(circle at 90% 10%, rgba(139,92,246,0.22), transparent 35%),
-        linear-gradient(135deg, var(--deep-forest), var(--forest));
-    color: var(--cream);
-    padding: 40px 20px;
-    margin: 10px 6% 55px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 12px 30px rgba(20,41,30,0.12);
+        radial-gradient(circle at 90% 10%,rgba(139,92,246,.22),transparent 35%),
+        linear-gradient(135deg,var(--deep),var(--forest));
+    color:var(--beige);
 }
 
-.info h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--beige);
-    font-size: 28px;
-    margin-bottom: 20px;
+.final-banner h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(26px,4vw,36px);
+    margin-bottom:12px;
 }
 
-.info p {
-    font-size: 15px;
-    line-height: 1.9;
-    color: #E4E9E1;
+.final-banner p {
+    color:#E4E9E1;
+    font-size:13px;
+    line-height:1.8;
 }
 
 /* FOOTER */
 
 footer {
-    padding: 28px 20px;
-    background: var(--deep-forest);
-    color: var(--beige);
-    text-align: center;
-    border-top: 3px solid var(--purple);
+    padding:30px 20px;
+    background:var(--deep);
+    color:var(--beige);
+    text-align:center;
+    border-top:3px solid var(--purple);
 }
 
 footer p {
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    font-size:13px;
+    letter-spacing:.5px;
+}
+
+footer span {
+    color:var(--purple-light);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.reveal {
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
 }
 
 /* TABLET */
 
-@media(max-width: 900px) {
-    nav {
-        gap: 23px;
+@media(max-width:900px) {
+    nav { gap:22px; }
+
+    .contact-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
     }
 
-    .contact {
-        padding-left: 4%;
-        padding-right: 4%;
-    }
-
-    .contact-box {
-        padding: 25px;
+    .form-layout {
+        grid-template-columns:1fr;
     }
 }
 
 /* MOBILE */
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
     .header {
-        min-height: 135px;
-        padding: 15px;
-        gap: 12px;
+        min-height:125px;
+        padding:15px;
+        gap:12px;
     }
 
     .logo {
-        width: 90px;
-        height: 90px;
+        width:75px;
+        height:75px;
     }
 
-    .brand-name {
-        font-size: 32px;
-    }
+    .brand-name { font-size:30px; }
 
     .brand-tagline {
-        font-size: 9px;
-        letter-spacing: 2px;
+        font-size:8px;
+        letter-spacing:2px;
     }
 
     nav {
-        position: relative;
-        justify-content: flex-start;
-        gap: 23px;
-        padding: 15px 18px;
-        overflow-x: auto;
-        scrollbar-width: none;
+        justify-content:flex-start;
+        gap:23px;
+        padding:15px 18px;
+        overflow-x:auto;
+        scrollbar-width:none;
     }
 
-    nav::-webkit-scrollbar {
-        display: none;
+    nav::-webkit-scrollbar { display:none; }
+
+    nav a { font-size:12px; }
+
+    .hero { min-height:300px; }
+
+    .hero-content h1 { font-size:39px; }
+
+    .hero-content p { font-size:13px; }
+
+    .contact-section,
+    .form-section,
+    .hours-section {
+        padding:45px 18px;
     }
 
-    nav a {
-        font-size: 13px;
+    .contact-grid {
+        grid-template-columns:1fr;
+        gap:17px;
     }
 
-    .page-intro {
-        padding: 38px 15px 25px;
+    .contact-card { padding:28px 20px; }
+
+    .form-info { padding:30px 23px; }
+
+    .form-card { padding:25px 18px; }
+
+    .form-card h2 { font-size:25px; }
+
+    .form-row { grid-template-columns:1fr; }
+
+    .hours-card { grid-template-columns:1fr; }
+
+    .hours-image,
+    .hours-image img {
+        min-height:230px;
+        height:230px;
     }
 
-    .page-intro h1 {
-        font-size: 32px;
-    }
+    .hours-content { padding:27px 20px; }
 
-    .page-intro p {
-        font-size: 13px;
-    }
+    .hours-content h2 { font-size:25px; }
 
-    .contact {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        padding: 15px 18px 40px;
-    }
-
-    .contact-box {
-        width: 100%;
-        max-width: 100%;
-        padding: 25px 20px;
-        border-radius: 16px;
-    }
-
-    .contact-box h2 {
-        font-size: 23px;
-    }
-
-    .contact-box p {
-        font-size: 14px;
-    }
-
-    input,
-    textarea {
-        font-size: 14px;
-        padding: 13px;
-    }
-
-    .info {
-        margin: 10px 18px 40px;
-        padding: 30px 18px;
-        border-radius: 16px;
-    }
-
-    .info h2 {
-        font-size: 23px;
-    }
-
-    .info p {
-        font-size: 13px;
-    }
-
-    footer {
-        padding: 23px 15px;
+    .final-banner {
+        margin:10px 15px 40px;
+        padding:35px 18px;
     }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+        animation-duration:.01ms !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
     }
 }
 </style>
@@ -459,10 +712,8 @@ footer p {
 
         <img src="./logo.png" alt="Fashion Avenue Logo" class="logo">
 
-        <div>
-            <h1 class="brand-name">
-                Fashion<span> Avenue</span>
-            </h1>
+        <div class="brand">
+            <h1 class="brand-name">Fashion<span> Avenue</span></h1>
             <p class="brand-tagline">Style Beyond Trends</p>
         </div>
 
@@ -477,112 +728,317 @@ footer p {
     <a href="./women.html">Women</a>
     <a href="./about.html">About Us</a>
     <a href="./offer.html">Offers</a>
-    <a href="./contact.html">Contact</a>
+    <a href="./contact.html" class="active">Contact</a>
 </nav>
 
-<!-- PAGE INTRO -->
+<main>
 
-<div class="page-intro">
-    <div class="eyebrow">We Are Here For You</div>
-    <h1>Contact Us</h1>
-    <p>Have a question? We'd love to hear from you.</p>
-    <div class="title-line"></div>
-</div>
+<!-- HERO -->
 
-<!-- CONTACT SECTION -->
+<section class="hero">
+    <img
+        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85"
+        alt="Fashion collection">
 
-<div class="contact">
-
-    <!-- CONTACT INFORMATION -->
-
-    <div class="contact-box">
-
-        <h2>Get In Touch</h2>
-
+    <div class="hero-content">
+        <p class="eyebrow">We Would Love To Hear From You</p>
+        <h1>Let's Talk Style.</h1>
         <p>
-            Have questions about our products or offers?
-            We'd love to hear from you.
+            Questions, feedback or just want to say hello?
+            Get in touch with Fashion Avenue. We're happy to help.
         </p>
+    </div>
+</section>
 
-        <p>
-            <b>Phone:</b><br>
-            +91 98765 43210
-        </p>
+<!-- CONTACT DETAILS -->
 
-        <p>
-            <b>Email:</b><br>
-            fashionavenue@gmail.com
-        </p>
+<section class="contact-section">
 
-        <p>
-            <b>Address:</b><br>
-            Kochi, Kerala, India
-        </p>
+    <div class="section-heading reveal">
+        <p class="eyebrow">Get Connected</p>
+        <h2>How Can We Help You?</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card reveal">
+            <div class="contact-icon">☎</div>
+            <h3>Call Us</h3>
+            <p>
+                Have a quick question?<br>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+            </p>
+        </div>
+
+        <div class="contact-card reveal">
+            <div class="contact-icon">✉</div>
+            <h3>Email Us</h3>
+            <p>
+                Send us your queries.<br>
+                <a href="mailto:fashionavenue@gmail.com">fashionavenue@gmail.com</a>
+            </p>
+        </div>
+
+        <div class="contact-card reveal">
+            <div class="contact-icon">⌖</div>
+            <h3>Our Location</h3>
+            <p>
+                Visit Fashion Avenue<br>
+                Kochi, Kerala, India
+            </p>
+        </div>
 
     </div>
 
-    <!-- MESSAGE FORM -->
+</section>
 
-    <div class="contact-box">
+<!-- CONTACT FORM -->
 
-        <h2>Send Message</h2>
+<section class="form-section">
 
-        <form action="#" method="post">
+    <div class="section-heading reveal">
+        <p class="eyebrow">Send Us A Message</p>
+        <h2>Let's Start A Conversation</h2>
+        <div class="section-line"></div>
+    </div>
 
-            <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                autocomplete="name"
-                required
-            >
+    <div class="form-layout">
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                autocomplete="email"
-                required
-            >
+        <div class="form-info reveal">
 
-            <input
-                type="text"
-                name="subject"
-                placeholder="Subject"
-                required
-            >
+            <h2>Get In Touch</h2>
 
-            <textarea
-                name="message"
-                placeholder="Your Message"
-                required
-            ></textarea>
+            <p>
+                We value your feedback and questions.
+                Whether you need product information or help with
+                an order, feel free to reach out to us.
+            </p>
 
-            <button type="submit">SEND MESSAGE</button>
+            <h3>Customer Support</h3>
+            <p class="note">
+                Share your details and message through the form.
+                Your email application will open with your message
+                ready to send.
+            </p>
 
-        </form>
+        </div>
+
+        <div class="form-card reveal">
+
+            <h2>Send a Message</h2>
+
+            <p class="subtitle">
+                Fill in the details below and contact our team.
+            </p>
+
+            <form id="contactForm">
+
+                <div class="form-row">
+
+                    <div class="field">
+                        <label for="name">Your Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label for="subject">Subject</label>
+                    <select id="subject" required>
+                        <option value="">Select a subject</option>
+                        <option>Product Enquiry</option>
+                        <option>Order Related</option>
+                        <option>Offers and Discounts</option>
+                        <option>Feedback</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    SEND MESSAGE →
+                </button>
+
+                <p class="form-message" id="formMessage" role="status"></p>
+
+            </form>
+
+        </div>
 
     </div>
 
-</div>
+</section>
 
-<!-- VISIT SECTION -->
+<!-- BUSINESS HOURS -->
 
-<div class="info">
+<section class="hours-section">
 
-    <h2>Visit Fashion Avenue</h2>
+    <div class="section-heading reveal">
+        <p class="eyebrow">We're Available</p>
+        <h2>Business Hours</h2>
+        <div class="section-line"></div>
+    </div>
 
-    <p>Monday - Saturday: 10:00 AM - 8:00 PM</p>
-    <p>Sunday: 11:00 AM - 6:00 PM</p>
-    <p>We are always happy to help you find your perfect style.</p>
+    <div class="hours-card reveal">
 
-</div>
+        <div class="hours-image">
+            <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+                alt="Fashion store interior"
+                loading="lazy">
+        </div>
+
+        <div class="hours-content">
+
+            <h2>Visit Fashion Avenue</h2>
+
+            <div class="hours-row">
+                <span>Monday - Friday</span>
+                <span>10:00 AM - 8:00 PM</span>
+            </div>
+
+            <div class="hours-row">
+                <span>Saturday</span>
+                <span>10:00 AM - 8:00 PM</span>
+            </div>
+
+            <div class="hours-row">
+                <span>Sunday</span>
+                <span>11:00 AM - 6:00 PM</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="final-banner reveal">
+    <h2>Your Style Matters To Us.</h2>
+    <p>
+        Thank you for choosing Fashion Avenue.
+        We look forward to connecting with you.
+    </p>
+</section>
+
+</main>
 
 <!-- FOOTER -->
 
 <footer>
-    <p>&copy; 2026 Fashion Avenue. All Rights Reserved.</p>
+    <p>&copy; 2026 <span>Fashion Avenue</span>. All Rights Reserved.</p>
 </footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* CONTACT FORM */
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        formMessage.style.display = "block";
+        formMessage.textContent = "Please complete all the fields.";
+        return;
+    }
+
+    const recipient = "fashionavenue@gmail.com";
+
+    const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message;
+
+    const mailtoLink =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    formMessage.style.display = "block";
+    formMessage.textContent =
+        "Your email application is opening. Please review and send your message.";
+
+    window.location.href = mailtoLink;
+
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold:0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+/* IMAGE FALLBACK */
+
+document.querySelectorAll("img").forEach(image => {
+
+    image.addEventListener("error", function() {
+
+        if (this.dataset.fallback) return;
+
+        this.dataset.fallback = "true";
+
+        this.src =
+            "https://placehold.co/900x700/E8DCC4/1F3D2B?text=Fashion+Avenue";
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
