@@ -1,197 +1,616 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>home</title>
-   <style>
-         .header{
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            justify-content: center;
-            display: flex;
-            background-color:red;
+
+    <title>Fashion Avenue | Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #1F3D2B;
+            --deep: #14291E;
+            --beige: #E8DCC4;
+            --cream: #F8F5EE;
+            --purple: #8B5CF6;
+            --purple-light: #A78BFA;
+            --text: #25352B;
         }
 
-        .logo{
-            width: 200px;
-            height: 200px;
-        }
-        nav{
-            background-color: rgb(100, 1, 1);
-            text-align: center;
-            padding: 20px;
-        }
-        a{
-            text-decoration: none;
-            color:#D4AF37 ;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        h1{
-            color: goldenrod;
-        }
-
-        #A{
-            color:#F5F2EB ;
-        }
-        body{
-            background-color: #f3f4f5;
-            margin: 0%;
-        }
-
-
-         .gallery{
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            overflow-x: auto;
+        html {
             scroll-behavior: smooth;
-            padding: 20px;
         }
 
-        .gallery-box{
-            min-width: 350px;
-           background-color:#fc270b;
-            color: #FFFDF8;
-            padding: 10px;
-            border-radius: 10px;
-            text-align: center;
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
 
+        /* HEADER */
+
+        .header {
+            min-height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(139,92,246,0.22), transparent 35%),
+                linear-gradient(135deg, var(--deep), var(--forest));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(232,220,196,0.15);
+            border-radius: 50%;
+            right: 8%;
+            top: -130px;
+        }
+
+        .logo {
+            width: 125px;
+            height: 125px;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.25));
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        .brand {
+            text-align: left;
+            z-index: 1;
+        }
+
+        .brand h1 {
+            color: var(--beige);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 55px);
+            letter-spacing: 1px;
+        }
+
+        .brand h1 span {
+            color: var(--purple-light);
+        }
+
+        .brand p {
+            color: #D8D0C2;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: var(--deep);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 38px;
+            padding: 18px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--beige);
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -7px;
+            left: 0;
+            background: var(--purple-light);
             transition: 0.3s;
         }
 
-
-        /* MOUSE HOVER EFFECT */
-
-        .gallery-box:hover{
-            transform: translateY(-10px);
-            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.4);
+        nav a:hover {
+            color: var(--purple-light);
         }
 
-
-        /* GALLERY IMAGE */
-
-        .gallery-box img{
+        nav a:hover::after {
             width: 100%;
-            height: 450px;
-            object-fit: cover;
-            border-radius: 10px;
+        }
 
+        nav a.active {
+            color: var(--purple-light);
+        }
+
+        /* HERO */
+
+        .hero {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: var(--deep);
+        }
+
+        .hero img {
+            width: 100%;
+            height: min(650px, 65vw);
+            min-height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 1s ease;
+        }
+
+        .hero:hover img {
+            transform: scale(1.025);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(20,41,30,0.28),
+                transparent 65%
+            );
+            pointer-events: none;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section {
+            padding: 65px 5%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-heading .small-title {
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .section-heading h2 {
+            color: var(--forest);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin-top: 10px;
+        }
+
+        .section-heading .line {
+            width: 65px;
+            height: 3px;
+            background: var(--purple);
+            border-radius: 10px;
+            margin: 15px auto 0;
+        }
+
+        /* COLLECTION CARDS */
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gallery-box {
+            flex: 1 1 350px;
+            max-width: 520px;
+            min-width: 0;
+            background: var(--beige);
+            padding: 13px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(31,61,43,0.10);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .gallery-box:hover {
+            transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-10px);
+            box-shadow: 0 20px 35px rgba(31,61,43,0.20);
+        }
+
+        .gallery-box img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+
+        .gallery-box:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-box h3 {
+            color: var(--forest);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin: 20px 0 12px;
+        }
+
+        .collection-link {
+            display: inline-block;
+            color: white;
+            background: var(--forest);
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
             transition: 0.3s;
         }
 
-        main{
+        .collection-link:hover {
+            background: var(--purple);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(139,92,246,0.25);
+        }
+
+        /* TRENDING */
+
+        .trending-section {
+            background: #EFE8D9;
+        }
+
+        .trending-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .trending-card {
+            flex: 1 1 280px;
+            max-width: 370px;
+            min-width: 0;
+            background: var(--cream);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(31,61,43,0.09);
+            transition: 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .trending-card:hover {
+            transform: perspective(900px) rotateY(4deg) translateY(-9px);
+            box-shadow: 0 18px 30px rgba(31,61,43,0.17);
+        }
+
+        .trending-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.5s;
+        }
+
+        .trending-card:hover img {
+            transform: scale(1.025);
+        }
+
+        .trending-card h3 {
             text-align: center;
+            color: var(--forest);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            padding: 18px 5px;
         }
 
-        .Z{
-            padding: 20px;
-            width: 500px;
-        }
+        /* FOOTER */
 
-        h2{
-            text-align: center; color: darkred; padding: 20px;
-        }
-
-        h3{
-            text-align: center; color: #fbfdff;
-        }
-
-        footer{
-            padding: 30px;
-            background-color:black;
-            color: #D4AF37;
+        footer {
+            background: var(--deep);
+            color: var(--beige);
             text-align: center;
+            padding: 30px 15px;
         }
 
+        footer p {
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
 
+        footer span {
+            color: var(--purple-light);
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            animation: revealUp 0.9s ease both;
+        }
+
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TABLET */
+
+        @media (max-width: 768px) {
+            .header {
+                min-height: 145px;
+                gap: 12px;
+            }
+
+            .logo {
+                width: 95px;
+                height: 95px;
+            }
+
+            nav {
+                justify-content: flex-start;
+                gap: 25px;
+                overflow-x: auto;
+                padding: 16px 20px;
+                scrollbar-width: none;
+            }
+
+            nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .hero img {
+                height: 430px;
+            }
+
+            .section {
+                padding: 50px 4%;
+            }
+
+            .gallery-box img {
+                height: 330px;
+            }
+
+            .trending-card img {
+                height: 300px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 480px) {
+            .header {
+                min-height: 120px;
+                padding: 15px 10px;
+            }
+
+            .logo {
+                width: 75px;
+                height: 75px;
+            }
+
+            .brand h1 {
+                font-size: 30px;
+            }
+
+            .brand p {
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+
+            nav {
+                gap: 22px;
+                padding: 14px 15px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero img {
+                height: 280px;
+                min-height: 0;
+            }
+
+            .section {
+                padding: 42px 16px;
+            }
+
+            .section-heading {
+                margin-bottom: 25px;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .gallery {
+                gap: 20px;
+            }
+
+            .gallery-box {
+                flex: 1 1 100%;
+                padding: 10px;
+            }
+
+            .gallery-box img {
+                height: 300px;
+            }
+
+            .gallery-box h3 {
+                font-size: 23px;
+            }
+
+            .trending-gallery {
+                gap: 18px;
+            }
+
+            .trending-card {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            .trending-card img {
+                height: 330px;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+    <!-- HEADER -->
+
     <header>
         <div class="header">
-            <img src="./logo.png" alt="" class="logo">
-            <div>
-                <h1 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Fashion<span id="A"> Avenue</span></h1>
+            <img src="./logo.png" alt="Fashion Avenue Logo" class="logo">
+
+            <div class="brand">
+                <h1>Fashion<span> Avenue</span></h1>
+                <p>STYLE • ELEGANCE • CONFIDENCE</p>
             </div>
         </div>
     </header>
 
-     <nav>
+    <!-- NAVIGATION -->
 
-        <a href="./home.html">Home</a>
-        &nbsp;&nbsp;
-
+    <nav>
+        <a href="./home.html" class="active">Home</a>
         <a href="./men.html">Men</a>
-        &nbsp;&nbsp;
-
         <a href="./women.html">Women</a>
-        &nbsp;&nbsp;
-
         <a href="./about.html">About Us</a>
-        &nbsp;&nbsp;
-
         <a href="./offer.html">Offers</a>
-        &nbsp;&nbsp;
-
-         <a href="./contact.html">Contact</a>
-
+        <a href="./contact.html">Contact</a>
     </nav>
 
-    <main id="Z">
-        <img width="100%" height="600px" src="./main.png" alt="">
-    </main>
+    <!-- HERO BANNER -->
 
     <main>
-         <h2 style="text-align: center;">Collection</h2>
-       
-        <div class="gallery">
-         <div class="gallery-box">
-            <img src="./men1.png" alt="">
-            <br>
-            <h2 style="color: white">Mens Collection</h2>
-            <a href="./men.html" style="color:white">Click Here to See The Collections</a>
-        </div>
+        <section class="hero">
+            <img src="./main.png" alt="Fashion Avenue Main Collection">
+        </section>
 
-        <div class="gallery-box">
-            <img src="./women.png" alt="">
-            <br>
-            <h2 style="color: white">Womens Collection</h2>
-             <a href="./women.html" style="color: white">Click Here to See The Collections</a> 
-        </div>
-       </div>
+        <!-- COLLECTION -->
+
+        <section class="section">
+            <div class="section-heading reveal">
+                <p class="small-title">Explore Your Style</p>
+                <h2>Our Collections</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="gallery">
+
+                <div class="gallery-box reveal">
+                    <img src="./men1.png" alt="Men's Fashion Collection">
+
+                    <h3>Men's Collection</h3>
+
+                    <a href="./men.html" class="collection-link">
+                        Explore Collection →
+                    </a>
+                </div>
+
+                <div class="gallery-box reveal">
+                    <img src="./women.png" alt="Women's Fashion Collection">
+
+                    <h3>Women's Collection</h3>
+
+                    <a href="./women.html" class="collection-link">
+                        Explore Collection →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TRENDING PRODUCTS -->
+
+        <section class="section trending-section">
+
+            <div class="section-heading reveal">
+                <p class="small-title">What's Popular</p>
+                <h2>Trending Products</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="trending-gallery">
+
+                <div class="trending-card reveal">
+                    <img src="./tshirt.png" alt="Oversized T-Shirt">
+                    <h3>Oversized T-Shirt</h3>
+                </div>
+
+                <div class="trending-card reveal">
+                    <img src="./baggy jeans.png" alt="Baggy Jeans">
+                    <h3>Baggy Jeans</h3>
+                </div>
+
+                <div class="trending-card reveal">
+                    <img src="./denim jacket.png" alt="Denim Jacket">
+                    <h3>Denim Jacket</h3>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
-    <main>
-        <h2 style="color: darkred">Trending Products</h2>
-
-        <div class="gallery">
-
-            <div class="gallery-box">
-                <img src="./tshirt.png" alt="">
-                <h2 style="color: white">Oversized T-Shirt</h2>
-            </div>
-
-            <div class="gallery-box">
-                <img src="./baggy jeans.png" alt="">
-                <h2 style="color: white">Baggy Jeans</h2>
-            </div>
-
-            <div class="gallery-box">
-                <img src="./denim jacket.png" alt="">
-                <h2 style="color: white">Denim Jacket</h2>
-            </div>
-        
-        </div>
-
-
-    </main>
+    <!-- FOOTER -->
 
     <footer>
-
-        <p>&copy; 2026 FashionAvenue</p>
-
+        <p>&copy; 2026 <span>Fashion Avenue</span>. All Rights Reserved.</p>
     </footer>
+
 </body>
 </html>
