@@ -1,210 +1,557 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us - Fashion Avenue</title>
+<meta name="theme-color" content="#14291E">
+<title>About Us | Fashion Avenue</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{
-    box-sizing:border-box;
+:root {
+    --forest: #1F3D2B;
+    --deep-forest: #14291E;
+    --beige: #E8DCC4;
+    --cream: #F8F5EE;
+    --purple: #8B5CF6;
+    --purple-light: #A78BFA;
+    --text: #26352B;
+    --muted: #68756B;
 }
 
-body{
-    margin:0;
-    background:#f3f4f5;
-    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.header{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    background:red;
+html {
+    scroll-behavior: smooth;
 }
 
-.logo{
-    width:200px;
-    height:200px;
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
-nav{
-    background:rgb(100,1,1);
-    text-align:center;
-    padding:20px;
+/* HEADER */
+
+.header {
+    min-height: 190px;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(139,92,246,0.22), transparent 35%),
+        linear-gradient(135deg, var(--deep-forest), var(--forest));
 }
 
-nav a{
-    text-decoration:none;
-    color:#D4AF37;
+.logo {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
 }
 
-h1{
-    color:#D4AF37;
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    color: var(--beige);
+    letter-spacing: 1px;
 }
 
-#A{
-    color:#F5F2EB;
+.brand-name span {
+    color: var(--purple-light);
 }
 
-h2{
-    text-align:center;
-    color:darkred;
-    padding:20px;
+.brand-tagline {
+    color: #D5DCCF;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 8px;
 }
 
-.about{
-    background:white;
-    margin:20px;
-    padding:35px;
-    border-radius:10px;
-    text-align:center;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    padding: 17px 20px;
+    background: rgba(20,41,30,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
 }
 
-.about h2{
-    color:darkred;
-    padding:10px;
+nav a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    position: relative;
+    transition: 0.3s ease;
 }
 
-.about p{
-    max-width:900px;
-    margin:15px auto;
-    font-size:17px;
-    line-height:1.8;
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--purple-light);
+    transition: width 0.3s ease;
 }
 
-.boxes{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    padding:20px;
-    flex-wrap:wrap;
+nav a:hover {
+    color: var(--purple-light);
 }
 
-.box{
-    flex:1;
-    min-width:280px;
-    max-width:350px;
-    background:#8b0000;
-    color:white;
-    padding:30px;
-    border-radius:10px;
-    text-align:center;
-    transition:.3s;
+nav a:hover::after {
+    width: 100%;
 }
 
-.box:hover{
-    transform:translateY(-8px);
-    box-shadow:0 10px 20px rgba(0,0,0,.3);
+/* PAGE INTRO */
+
+.page-intro {
+    text-align: center;
+    padding: 55px 20px 35px;
 }
 
-.box h2{
-    color:#D4AF37;
-    padding:10px;
+.eyebrow {
+    color: var(--purple);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
 }
 
-.box p{
-    line-height:1.7;
-    font-size:16px;
+.page-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 46px);
+    color: var(--forest);
 }
 
-.highlights{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    padding:20px;
-    flex-wrap:wrap;
+.page-intro p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 15px;
 }
 
-.highlight{
-    width:220px;
-    background:#c91c05;
-    color:white;
-    padding:25px;
-    border-radius:10px;
-    text-align:center;
+.title-line {
+    width: 65px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--purple-light));
+    margin: 18px auto 0;
+    border-radius: 20px;
 }
 
-.highlight h2{
-    color:#D4AF37;
-    padding:5px;
-    font-size:28px;
+/* WELCOME SECTION */
+
+.about {
+    background: white;
+    margin: 10px 6% 40px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(20,41,30,0.07);
+    border: 1px solid rgba(31,61,43,0.07);
 }
 
-.highlight p{
-    margin:5px;
-    font-size:16px;
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: 28px;
+    margin-bottom: 18px;
 }
 
-.story{
-    background:white;
-    margin:20px;
-    padding:30px;
-    border-radius:10px;
-    text-align:left;
-    box-shadow:0 5px 15px rgba(0,0,0,.12);
+.about p {
+    max-width: 900px;
+    margin: 15px auto;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--muted);
 }
 
-.story h2{
-    text-align:left;
-    padding:5px 0 15px;
+/* MISSION / VISION / VALUES */
+
+.boxes {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    padding: 20px 6% 50px;
+    flex-wrap: wrap;
 }
 
-.story p{
-    font-size:17px;
-    line-height:1.8;
+.box {
+    flex: 1 1 260px;
+    max-width: 350px;
+    background: var(--beige);
+    color: var(--text);
+    padding: 32px 25px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid rgba(31,61,43,0.08);
+    box-shadow: 0 8px 22px rgba(20,41,30,0.07);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
 }
 
-.info{
-    background:#c91c05;
-    color:white;
-    padding:30px;
-    margin:20px;
-    border-radius:10px;
-    text-align:center;
+.box:hover {
+    transform: translateY(-10px) perspective(800px) rotateX(3deg);
+    box-shadow: 0 18px 35px rgba(20,41,30,0.15);
 }
 
-.info h2{
-    color:#D4AF37;
-    padding:5px;
+.box h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: 24px;
+    padding: 10px;
+    margin-bottom: 10px;
 }
 
-.info p{
-    font-size:17px;
-    line-height:1.7;
+.box p {
+    line-height: 1.8;
+    font-size: 14px;
+    color: #536052;
 }
 
-@media(max-width:600px){
-    .header{
-        flex-direction:column;
+/* SECTION TITLE */
+
+.section-title {
+    text-align: center;
+    padding: 25px 15px 10px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: clamp(25px, 4vw, 32px);
+}
+
+.section-title span {
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: var(--purple);
+    margin: 13px auto;
+    border-radius: 10px;
+}
+
+/* HIGHLIGHTS */
+
+.highlights {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px 6% 50px;
+    flex-wrap: wrap;
+}
+
+.highlight {
+    flex: 1 1 180px;
+    max-width: 230px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(139,92,246,0.22), transparent 40%),
+        linear-gradient(135deg, var(--deep-forest), var(--forest));
+    color: white;
+    padding: 28px 18px;
+    border-radius: 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--purple);
+    box-shadow: 0 8px 20px rgba(20,41,30,0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.highlight:hover {
+    transform: translateY(-8px) scale(1.025);
+    box-shadow: 0 15px 28px rgba(20,41,30,0.2);
+}
+
+.highlight h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--purple-light);
+    padding: 5px;
+    font-size: 34px;
+}
+
+.highlight p {
+    margin: 7px 0 0;
+    font-size: 14px;
+    color: var(--beige);
+    font-weight: 600;
+}
+
+/* OUR STORY */
+
+.story {
+    background: white;
+    margin: 10px 6% 40px;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(20,41,30,0.07);
+    border-left: 5px solid var(--purple);
+}
+
+.story h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    font-size: 28px;
+    padding: 5px 0 18px;
+}
+
+.story p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.story p:last-child {
+    margin-bottom: 0;
+}
+
+/* WHY CHOOSE US */
+
+.info {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(139,92,246,0.22), transparent 35%),
+        linear-gradient(135deg, var(--deep-forest), var(--forest));
+    color: white;
+    padding: 40px 25px;
+    margin: 20px 6% 55px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(20,41,30,0.12);
+}
+
+.info h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--beige);
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.info p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #E4E9E1;
+    margin: 8px 0;
+}
+
+.info p:last-child {
+    color: var(--purple-light);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 28px 20px;
+    background: var(--deep-forest);
+    color: var(--beige);
+    text-align: center;
+    border-top: 3px solid var(--purple);
+}
+
+footer p {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+    nav {
+        gap: 23px;
     }
 
-    .logo{
-        width:130px;
-        height:130px;
+    .boxes {
+        gap: 18px;
     }
 
-    nav{
-        padding:15px 5px;
+    .box {
+        flex-basis: 230px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .header {
+        min-height: 135px;
+        padding: 15px;
+        gap: 12px;
     }
 
-    nav a{
-        font-size:14px;
+    .logo {
+        width: 90px;
+        height: 90px;
     }
 
-    .about,.story,.info{
-        margin:15px;
-        padding:20px;
+    .brand-name {
+        font-size: 32px;
     }
 
-    .box{
-        min-width:100%;
+    .brand-tagline {
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
-    .highlight{
-        width:100%;
+    nav {
+        position: relative;
+        justify-content: flex-start;
+        gap: 23px;
+        padding: 15px 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .page-intro {
+        padding: 38px 15px 25px;
+    }
+
+    .page-intro h1 {
+        font-size: 32px;
+    }
+
+    .page-intro p {
+        font-size: 13px;
+    }
+
+    .about {
+        margin: 10px 15px 30px;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .about h2 {
+        font-size: 23px;
+    }
+
+    .about p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .boxes {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 15px 18px 40px;
+    }
+
+    .box {
+        width: 100%;
+        max-width: 100%;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .box h2 {
+        font-size: 22px;
+    }
+
+    .box p {
+        font-size: 13px;
+    }
+
+    .section-title {
+        padding-top: 20px;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .highlights {
+        gap: 14px;
+        padding: 15px 18px 40px;
+    }
+
+    .highlight {
+        flex: 1 1 calc(50% - 14px);
+        max-width: none;
+        padding: 23px 12px;
+    }
+
+    .highlight h2 {
+        font-size: 29px;
+    }
+
+    .highlight p {
+        font-size: 12px;
+    }
+
+    .story {
+        margin: 10px 15px 30px;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .story h2 {
+        font-size: 24px;
+    }
+
+    .story p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .info {
+        margin: 15px 15px 40px;
+        padding: 30px 18px;
+        border-radius: 16px;
+    }
+
+    .info h2 {
+        font-size: 23px;
+    }
+
+    .info p {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 23px 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
 </style>
@@ -212,133 +559,171 @@ h2{
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-<div class="header">
-<img src="./logo.png" alt="" class="logo">
-<div>
-<h1>Fashion<span id="A"> Avenue</span></h1>
-</div>
-</div>
+    <div class="header">
+
+        <img src="./logo.png" alt="Fashion Avenue Logo" class="logo">
+
+        <div>
+            <h1 class="brand-name">
+                Fashion<span> Avenue</span>
+            </h1>
+            <p class="brand-tagline">Style Beyond Trends</p>
+        </div>
+
+    </div>
 </header>
 
+<!-- NAVIGATION -->
+
 <nav>
-<a href="./home.html">Home</a>
-&nbsp;&nbsp;
-<a href="./men.html">Men</a>
-&nbsp;&nbsp;
-<a href="./women.html">Women</a>
-&nbsp;&nbsp;
-<a href="./about.html">About Us</a>
-&nbsp;&nbsp;
-<a href="./offer.html">Offers</a>
-&nbsp;&nbsp;
-<a href="./contact.html">Contact</a>
+    <a href="./home.html">Home</a>
+    <a href="./men.html">Men</a>
+    <a href="./women.html">Women</a>
+    <a href="./about.html">About Us</a>
+    <a href="./offer.html">Offers</a>
+    <a href="./contact.html">Contact</a>
 </nav>
 
-<h2>ABOUT FASHION AVENUE</h2>
+<!-- PAGE INTRO -->
+
+<div class="page-intro">
+    <div class="eyebrow">Discover Our Identity</div>
+    <h1>About Fashion Avenue</h1>
+    <p>More than fashion. It's about expressing who you are.</p>
+    <div class="title-line"></div>
+</div>
+
+<!-- WELCOME SECTION -->
 
 <div class="about">
-<h2>WELCOME TO FASHION AVENUE</h2>
-<p>
-Fashion Avenue is a modern fashion store created to bring stylish,
-comfortable and affordable clothing to everyone. Our collection includes
-the latest trends for both men and women, carefully selected to suit
-different personalities and occasions.
-</p>
-<p>
-From everyday essentials to fashionable outfits, we focus on combining
-quality, comfort and contemporary style. Our goal is to make fashion
-simple, accessible and enjoyable for every customer.
-</p>
+
+    <h2>Welcome to Fashion Avenue</h2>
+
+    <p>
+        Fashion Avenue is a modern fashion store created to bring stylish,
+        comfortable and affordable clothing to everyone. Our collection includes
+        the latest trends for both men and women, carefully selected to suit
+        different personalities and occasions.
+    </p>
+
+    <p>
+        From everyday essentials to fashionable outfits, we focus on combining
+        quality, comfort and contemporary style. Our goal is to make fashion
+        simple, accessible and enjoyable for every customer.
+    </p>
+
 </div>
+
+<!-- MISSION / VISION / VALUES -->
 
 <div class="boxes">
 
-<div class="box">
-<h2>OUR MISSION</h2>
-<p>
-To provide high-quality and stylish clothing at affordable prices while
-creating a convenient and enjoyable shopping experience for our customers.
-</p>
+    <div class="box">
+        <h2>Our Mission</h2>
+        <p>
+            To provide high-quality and stylish clothing at affordable prices while
+            creating a convenient and enjoyable shopping experience for our customers.
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>Our Vision</h2>
+        <p>
+            To become a trusted and recognizable fashion destination known for
+            quality products, modern collections and excellent customer service.
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>Our Values</h2>
+        <p>
+            Customer satisfaction, quality, creativity, affordability and honesty are
+            the principles that guide everything we do at Fashion Avenue.
+        </p>
+    </div>
+
 </div>
 
-<div class="box">
-<h2>OUR VISION</h2>
-<p>
-To become a trusted and recognizable fashion destination known for
-quality products, modern collections and excellent customer service.
-</p>
-</div>
+<!-- HIGHLIGHTS -->
 
-<div class="box">
-<h2>OUR VALUES</h2>
-<p>
-Customer satisfaction, quality, creativity, affordability and honesty are
-the principles that guide everything we do at Fashion Avenue.
-</p>
+<div class="section-title">
+    <h2>Fashion Avenue at a Glance</h2>
+    <span></span>
 </div>
-
-</div>
-
-<h2>FASHION AVENUE AT A GLANCE</h2>
 
 <div class="highlights">
 
-<div class="highlight">
-<h2>100+</h2>
-<p>Fashion Styles</p>
+    <div class="highlight">
+        <h2>100+</h2>
+        <p>Fashion Styles</p>
+    </div>
+
+    <div class="highlight">
+        <h2>50+</h2>
+        <p>New Arrivals</p>
+    </div>
+
+    <div class="highlight">
+        <h2>1000+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="highlight">
+        <h2>24/7</h2>
+        <p>Customer Support</p>
+    </div>
+
 </div>
 
-<div class="highlight">
-<h2>50+</h2>
-<p>New Arrivals</p>
-</div>
-
-<div class="highlight">
-<h2>1000+</h2>
-<p>Happy Customers</p>
-</div>
-
-<div class="highlight">
-<h2>24/7</h2>
-<p>Customer Support</p>
-</div>
-
-</div>
+<!-- OUR STORY -->
 
 <div class="story">
-<h2>OUR STORY</h2>
-<p>
-Fashion Avenue started with a simple idea: everyone deserves access to
-good fashion without compromising on quality or comfort. What began as
-a passion for modern clothing has grown into a fashion destination for
-men and women.
-</p>
 
-<p>
-We continuously explore new trends, styles and designs to keep our
-collections fresh and exciting. Whether you are looking for casual wear,
-formal outfits or something special for an occasion, Fashion Avenue aims
-to help you find the right style.
-</p>
+    <h2>Our Story</h2>
+
+    <p>
+        Fashion Avenue started with a simple idea: everyone deserves access to
+        good fashion without compromising on quality or comfort. What began as
+        a passion for modern clothing has grown into a fashion destination for
+        men and women.
+    </p>
+
+    <p>
+        We continuously explore new trends, styles and designs to keep our
+        collections fresh and exciting. Whether you are looking for casual wear,
+        formal outfits or something special for an occasion, Fashion Avenue aims
+        to help you find the right style.
+    </p>
+
 </div>
+
+<!-- WHY CHOOSE US -->
 
 <div class="info">
-<h2>WHY CHOOSE FASHION AVENUE?</h2>
-<p>
-Quality Products &nbsp; | &nbsp; Latest Trends &nbsp; | &nbsp;
-Affordable Prices &nbsp; | &nbsp; Customer Satisfaction
-</p>
-<p>
-Wear your style. Express yourself. Be confident.
-</p>
+
+    <h2>Why Choose Fashion Avenue?</h2>
+
+    <p>
+        Quality Products &nbsp; | &nbsp;
+        Latest Trends &nbsp; | &nbsp;
+        Affordable Prices &nbsp; | &nbsp;
+        Customer Satisfaction
+    </p>
+
+    <p>
+        Wear your style. Express yourself. Be confident.
+    </p>
+
 </div>
 
-<footer style="padding: 30px; background-color: black; color: #D4AF37; text-align: center;">
+<!-- FOOTER -->
 
-        <p>&copy; 2026 FashionAvenue</p>
-
-    </footer>
+<footer>
+    <p>&copy; 2026 Fashion Avenue. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
