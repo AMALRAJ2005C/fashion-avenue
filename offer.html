@@ -1,5 +1,295 @@
 
-/* TABLET RESPONSIVE */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Offers | Fashion Avenue</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --forest: #1F3D2B;
+    --deep: #14291E;
+    --sand: #E8DCC4;
+    --cream: #F8F5EE;
+    --purple: #8B5CF6;
+    --purple-light: #A78BFA;
+    --text: #26382D;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 145px;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(139,92,246,.2), transparent 35%),
+        var(--forest);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--sand);
+    letter-spacing: 1px;
+}
+
+#A {
+    color: var(--purple-light);
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--deep);
+    padding: 19px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 3vw, 35px);
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--sand);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+nav a:hover {
+    color: var(--purple-light);
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    text-align: center;
+    padding: 55px 15px 25px;
+}
+
+.page-title h2 {
+    color: var(--forest);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 40px);
+}
+
+.page-title p {
+    margin-top: 12px;
+    color: #77766D;
+}
+
+/* OFFER BANNER */
+
+.offer {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 85% 15%, rgba(139,92,246,.35), transparent 35%),
+        linear-gradient(135deg, var(--forest), var(--deep));
+
+    color: var(--white);
+    padding: 45px 20px;
+    margin: 20px auto;
+    width: min(92%, 1150px);
+    border-radius: 22px;
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 15px 35px rgba(31,61,43,.17);
+
+    transition: .4s ease;
+}
+
+.offer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(139,92,246,.2);
+}
+
+.offer h2 {
+    color: var(--sand);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 36px);
+    padding: 8px;
+}
+
+.offer p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 12px 0;
+    color: #E8E4DB;
+}
+
+.offer h3 {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+
+    background: linear-gradient(135deg, var(--purple), #7040D9);
+
+    box-shadow:
+        0 5px 20px rgba(139,92,246,.4),
+        inset 0 1px 2px rgba(255,255,255,.3);
+
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* PRODUCT SECTION */
+
+main {
+    padding: 30px 0;
+}
+
+main > h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--forest);
+    margin: 15px 0 25px;
+}
+
+/* PRODUCT GALLERY */
+
+.gallery {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 5%;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple) transparent;
+}
+
+.gallery-box {
+    flex: 0 0 250px;
+    background: var(--sand);
+    padding: 10px;
+    border-radius: 18px;
+    text-align: center;
+
+    border: 1px solid rgba(31,61,43,.08);
+
+    box-shadow: 0 8px 20px rgba(31,61,43,.08);
+
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.gallery-box:hover {
+    transform: translateY(-10px) scale(1.02);
+
+    box-shadow:
+        0 15px 30px rgba(31,61,43,.13),
+        0 5px 20px rgba(139,92,246,.15);
+}
+
+.gallery-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 13px;
+    transition: .4s ease;
+}
+
+.gallery-box:hover img {
+    transform: scale(.98);
+}
+
+.gallery-box h2 {
+    color: var(--forest);
+    padding: 15px 5px 8px;
+    font-size: 18px;
+}
+
+.gallery-box h3 {
+    margin: 8px;
+    color: var(--purple);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.gallery-box del {
+    color: #858076;
+    font-size: 14px;
+    margin-right: 6px;
+    font-weight: 400;
+}
+
+/* DESCRIPTION */
+
+section {
+    padding: 45px 8%;
+    margin: 30px auto;
+    max-width: 1150px;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--forest);
+    margin-bottom: 18px;
+    font-size: 28px;
+}
+
+section p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #66675E;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--deep);
+    color: var(--sand);
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: var(--purple-light);
+}
+
+/* TABLET */
+
 @media (max-width: 900px) {
 
     .gallery {
@@ -20,14 +310,14 @@
     }
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
+
 @media (max-width: 600px) {
 
     body {
         font-size: 14px;
     }
 
-    /* Header */
     .header {
         min-height: 100px;
         padding: 15px 10px;
@@ -43,7 +333,8 @@
         font-size: 29px;
     }
 
-    /* Navigation */
+    /* Swipe Navigation */
+
     nav {
         display: flex;
         flex-wrap: nowrap;
@@ -64,7 +355,6 @@
         flex-shrink: 0;
     }
 
-    /* Page title */
     .page-title {
         padding: 35px 12px 20px;
     }
@@ -77,7 +367,8 @@
         font-size: 13px;
     }
 
-    /* Offers */
+    /* Offer cards */
+
     .offer {
         width: calc(100% - 30px);
         margin: 15px auto;
@@ -98,7 +389,6 @@
         padding: 11px 20px;
     }
 
-    /* Product sections */
     main {
         padding: 20px 0;
     }
@@ -108,7 +398,8 @@
         margin-bottom: 15px;
     }
 
-    /* Swipeable gallery */
+    /* Swipeable product cards */
+
     .gallery {
         display: flex;
         flex-wrap: nowrap;
@@ -141,7 +432,6 @@
         font-size: 18px;
     }
 
-    /* Description */
     section {
         padding: 30px 22px;
         margin: 15px auto;
@@ -156,7 +446,6 @@
         line-height: 1.8;
     }
 
-    /* Footer */
     footer {
         padding: 25px 15px;
         font-size: 13px;
@@ -164,6 +453,7 @@
 }
 
 /* SMALL PHONES */
+
 @media (max-width: 360px) {
 
     .header h1 {
@@ -187,3 +477,146 @@
         font-size: 22px;
     }
 }
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+
+<img src="./logo.png"
+alt="Fashion Avenue Logo"
+class="logo">
+
+<div>
+<h1>Fashion<span id="A"> Avenue</span></h1>
+</div>
+
+</div>
+</header>
+
+<nav>
+<a href="./home.html">Home</a>
+<a href="./men.html">Men</a>
+<a href="./women.html">Women</a>
+<a href="./about.html">About Us</a>
+<a href="./offer.html">Offers</a>
+<a href="./contact.html">Contact</a>
+</nav>
+
+<div class="page-title">
+<h2>EXCLUSIVE OFFERS</h2>
+<p>Discover premium styles at exceptional prices.</p>
+</div>
+
+<div class="offer">
+<h2>FLAT 50% OFF</h2>
+<p>Get up to 50% off on selected men's and women's fashion.</p>
+<h3>SHOP NOW</h3>
+</div>
+
+<main>
+
+<h2>Men's Offers</h2>
+
+<div class="gallery">
+
+<div class="gallery-box">
+<img src="./1.png" alt="Oxford Shirt">
+<h2>Oxford Shirt</h2>
+<h3><del>&#8377;1499</del> &#8377;999</h3>
+</div>
+
+<div class="gallery-box">
+<img src="./2.png" alt="Casual Shirt">
+<h2>Casual Shirt</h2>
+<h3><del>&#8377;1299</del> &#8377;799</h3>
+</div>
+
+<div class="gallery-box">
+<img src="./11.png" alt="Regular Jeans">
+<h2>Regular Jeans</h2>
+<h3><del>&#8377;1499</del> &#8377;999</h3>
+</div>
+
+<div class="gallery-box">
+<img src="./44.png" alt="Baggy Jeans">
+<h2>Baggy Jeans</h2>
+<h3><del>&#8377;2599</del> &#8377;1799</h3>
+</div>
+
+</div>
+</main>
+
+<main>
+
+<h2>Women's Offers</h2>
+
+<div class="gallery">
+
+<div class="gallery-box">
+<img src="./w1.png" alt="Oversized T-Shirt">
+<h2>Oversized T-Shirt</h2>
+<h3><del>&#8377;999</del> &#8377;599</h3>
+</div>
+
+<div class="gallery-box">
+<img src="./w4.png" alt="Relaxed Fit Shirt">
+<h2>Relaxed Fit Shirt</h2>
+<h3><del>&#8377;1499</del> &#8377;999</h3>
+</div>
+
+<div class="gallery-box">
+<img src="./11.png" alt="Wide Leg Jeans">
+<h2>Wide Leg Jeans</h2>
+<h3><del>&#8377;1799</del> &#8377;1199</h3>
+</div>
+
+<div class="gallery-box">
+<img src="./44.png" alt="Casual Dress">
+<h2>Casual Dress</h2>
+<h3><del>&#8377;1599</del> &#8377;999</h3>
+</div>
+
+</div>
+</main>
+
+<div class="offer">
+<h2>BUY 2 GET 1 FREE</h2>
+<p>Choose any three selected products and get the lowest priced item absolutely free.</p>
+<h3>LIMITED TIME OFFER</h3>
+</div>
+
+<div class="offer">
+<h2>FLAT ₹500 OFF</h2>
+<p>Get an instant ₹500 discount on orders above ₹2999.</p>
+<h3>USE CODE: FASHION500</h3>
+</div>
+
+<section>
+<h2>FASHION AVENUE OFFERS</h2>
+<p>
+Discover amazing deals on the latest fashion at Fashion Avenue.
+Enjoy exciting discounts on men's and women's clothing, including
+T-Shirts, shirts, jeans and dresses. Grab your favourite styles before
+the offers end.
+</p>
+</section>
+
+<footer>
+<p>&copy; 2026 Fashion Avenue</p>
+<p>Designed with style and simplicity.</p>
+</footer>
+
+</body>
+</html>
